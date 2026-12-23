@@ -4,135 +4,140 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Admin — Rossel Sweets Dumiz</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Cairo:wght@400;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Cairo',sans-serif;background:#faf6ee;color:#132a26;padding:14px;line-height:1.7;font-size:16px}
+body{font-family:'Cairo','Noto Sans Arabic',Tahoma,sans-serif;background:#faf6ee;color:#132a26;padding:16px 16px 240px;line-height:1.7}
 .wrap{max-width:960px;margin:0 auto}
-.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:16px;border:1px solid rgba(10,82,72,.1);box-shadow:0 6px 24px rgba(6,59,52,.07)}
-h1{color:#063b34;font-size:1.5rem;margin-bottom:6px}
-h2{color:#063b34;font-size:1.15rem;margin-bottom:12px;border-bottom:2px solid #f3ede1;padding-bottom:8px}
-label{display:block;font-size:.82rem;color:#5f7d78;font-weight:700;margin:8px 0 4px}
-input,textarea,select{
-  width:100%;padding:11px 12px;border:1.5px solid #cfe5e1;border-radius:11px;
-  font-family:'Cairo',sans-serif;font-size:16px;background:#fbfdfc;color:#132a26;
-  margin-bottom:8px;direction:auto;
-}
-input:focus,textarea:focus,select:focus{outline:none;border-color:#0f6b5e;background:#fff}
-button{padding:11px 18px;border:none;border-radius:11px;font-family:'Cairo',sans-serif;font-weight:800;cursor:pointer;font-size:.92rem}
+.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:18px;border:1px solid rgba(10,82,72,.1);box-shadow:0 6px 24px rgba(6,59,52,.07)}
+h1{font-family:'Cormorant Garamond',serif;color:#063b34;font-size:1.8rem;margin-bottom:6px}
+h2{font-family:'Cormorant Garamond',serif;color:#063b34;font-size:1.35rem;margin-bottom:14px;border-bottom:2px solid #f3ede1;padding-bottom:8px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:.78rem;color:#687d78;font-weight:700;margin:8px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid #d8e5e1;border-radius:11px;font-family:inherit;font-size:.9rem;background:#fbfdfc;color:#132a26;margin-bottom:6px}
+input.ltr,textarea.ltr{direction:ltr;text-align:left}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#0f6b5e;box-shadow:0 0 0 3px rgba(15,107,94,.12)}
+button{padding:10px 18px;border:none;border-radius:11px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.88rem;transition:.2s}
 .btn{background:linear-gradient(135deg,#063b34,#0f6b5e);color:#fff}
 .btn-gold{background:linear-gradient(135deg,#f5e199,#d4af37);color:#042621}
-.btn-red{background:#fdecea;color:#c0392b;border:1px solid #f5c6cb;padding:6px 12px;font-size:.8rem}
-.btn-sm{background:#f3ede1;color:#063b34;padding:6px 12px;font-size:.8rem}
+.btn-red{background:#fdecea;color:#c0392b;border:1px solid #f5c6cb;padding:6px 12px;font-size:.78rem}
+.btn-sm{background:#f3ede1;color:#063b34;padding:6px 12px;font-size:.78rem}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px}
-.tab{padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #cfe5e1;color:#063b34;font-weight:800;font-size:.82rem;cursor:pointer;flex-shrink:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #d8e5e1;color:#063b34;font-weight:800;font-size:.82rem;cursor:pointer;flex-shrink:0}
 .tab.active{background:#063b34;color:#f5e199;border-color:#063b34}
 .panel{display:none}
 .panel.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
-th,td{padding:8px 6px;border-bottom:1px solid #eee;text-align:right}
-th{color:#5f7d78;font-size:.76rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
+th,td{padding:9px 6px;border-bottom:1px solid #eee;text-align:right}
+th{color:#687d78;font-size:.74rem}
 .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#eee;display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem}
 .hidden{display:none}
-.pin-box{max-width:360px;margin:60px auto;text-align:center}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#063b34;color:#f5e199;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.86rem;border:1px solid #d4af37;opacity:0;transition:.3s;z-index:999}
+.pin-box{max-width:360px;margin:70px auto;text-align:center}
+.toast{position:fixed;bottom:250px;left:50%;transform:translateX(-50%) translateY(80px);background:#063b34;color:#f5e199;padding:11px 22px;border-radius:999px;font-weight:800;font-size:.84rem;border:1px solid #d4af37;opacity:0;transition:.3s;z-index:1200;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.badge-ok{display:inline-block;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-size:.76rem;font-weight:800}
-.badge-warn{display:inline-block;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.76rem;font-weight:800}
-.top-actions{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+.badge-ok{display:inline-block;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-size:.74rem;font-weight:800}
+.badge-warn{display:inline-block;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.74rem;font-weight:800}
+
+/* Virtual Kurdish Keyboard */
+#vkBar{position:fixed;bottom:0;left:0;right:0;background:#063b34;color:#fff;padding:10px 8px 12px;z-index:1100;box-shadow:0 -6px 24px rgba(0,0,0,.25);border-top:2px solid #d4af37;direction:rtl;user-select:none}
+#vkBar.vk-hidden{display:none}
+.vk-head{max-width:960px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.vk-title{font-size:.78rem;font-weight:800;color:#f5e199}
+.vk-modes{display:flex;gap:5px}
+.vk-mode{padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:.72rem;font-weight:700;cursor:pointer}
+.vk-mode.active{background:#f5e199;color:#063b34;border-color:#f5e199}
+.vk-rows{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:5px}
+.vk-row{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;direction:rtl}
+.vk-key{flex:1 1 auto;min-width:28px;height:40px;padding:0 6px;border-radius:9px;border:none;background:#fff;color:#063b34;font-size:1rem;font-weight:800;font-family:'Cairo','Noto Sans Arabic',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.1s}
+.vk-key:active{transform:scale(.95);background:#f5e199}
+.vk-key.wide{flex:2 1 auto;font-size:.78rem;background:#f3ede1}
+.vk-key.space{flex:4 1 auto;font-size:.8rem;background:#f3ede1}
+.vk-key.back{flex:1.5 1 auto;background:#fdecea;color:#c0392b}
+.vk-key.enter{flex:1.5 1 auto;background:#d4af37;color:#042621}
+#vkToggleBtn{position:fixed;bottom:14px;left:14px;z-index:1150;background:#063b34;color:#f5e199;border:2px solid #d4af37;border-radius:999px;padding:9px 15px;font-weight:800;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
+
+@media(max-width:640px){
+  .row,.row3{grid-template-columns:1fr}
+  .vk-key{height:38px;font-size:.92rem;min-width:24px;padding:0 3px}
+  body{padding-bottom:260px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- PIN -->
+<!-- PIN LOCK -->
 <div id="pinBox" class="card pin-box">
-  <h1 id="pinTitle">🔐 پەنەلا دەستکاریکردنێ</h1>
-  <p style="color:#5f7d78;font-size:.9rem;margin-bottom:12px">کۆدێ PIN بنڤیسە (1995)</p>
-  <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:20px">
+  <h1>🔐 پەنەلا دەستکاریکردنێ</h1>
+  <p style="color:#687d78;font-size:.86rem;margin-bottom:12px">کۆدێ PIN بنڤیسە (1995)</p>
+  <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:1.3rem">
   <button class="btn" style="width:100%;margin-top:8px" onclick="checkPin()">چوونە ژوورێ</button>
-  <a href="index.html" style="display:inline-block;margin-top:14px;color:#0f6b5e;font-weight:700;font-size:.86rem">← گەڕانەڤە بۆ مینیوی</a>
+  <a href="index.html" style="display:inline-block;margin-top:14px;color:#0f6b5e;font-weight:700;font-size:.84rem">← گەڕانەڤە بۆ مینیوی</a>
 </div>
 
-<!-- ADMIN PANEL -->
+<!-- ADMIN -->
 <div id="adminPanel" class="hidden">
   <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <div>
-      <h1 id="adminHeading">⚙️ Admin — Rossel Sweets</h1>
+      <h1>⚙️ Admin — Rossel Sweets</h1>
       <span id="saveStatus" class="badge-warn">دەستکاری نەکری</span>
     </div>
-    <div class="top-actions">
-      <a href="index.html" target="_blank" class="btn-gold" style="padding:10px 16px;border-radius:11px;text-decoration:none;font-weight:800;font-size:.88rem" id="btnViewMenu">👁️ مینیو ببینە</a>
-      <button class="btn-gold" onclick="downloadJSON()" id="btnDownloadJson">💾 دابەزاندنا data.json</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="index.html" target="_blank" class="btn-gold" style="padding:10px 16px;border-radius:11px;text-decoration:none;font-weight:800;font-size:.84rem">👁️ مینیو ببینە</a>
+      <button class="btn-gold" onclick="downloadJSON()">💾 دابەزاندنا data.json</button>
     </div>
   </div>
 
   <div class="tabs">
     <button class="tab active" onclick="showTab('shop',this)">🏪 دوکان</button>
-    <button class="tab" onclick="showTab('texts',this)">📝 دەق و دوگمە</button>
     <button class="tab" onclick="showTab('cats',this)">📂 کاتیگۆری</button>
     <button class="tab" onclick="showTab('prods',this)">🍰 بەرهەم</button>
     <button class="tab" onclick="showTab('socials',this)">📱 سۆشیال</button>
-    <button class="tab" onclick="showTab('backup',this)">📥 Import / Backup</button>
+    <button class="tab" onclick="showTab('publish',this)">🚀 بڵاوکرن (GitHub)</button>
   </div>
 
-  <!-- 1. SHOP -->
+  <!-- SHOP -->
   <div id="tab-shop" class="panel active">
     <div class="card">
       <h2>🏪 زانیاریێن دوکانێ</h2>
       <div class="row">
-        <div><label>ناڤێ دوکانێ</label><input id="sName" dir="auto"></div>
-        <div><label>Tag (وەک Est. 1995)</label><input id="sTag" dir="auto"></div>
+        <div><label>ناڤێ دوکانێ</label><input id="sName"></div>
+        <div><label>Tag (وەک Est. 1995)</label><input id="sTag" class="ltr"></div>
       </div>
       <div class="row">
-        <div><label>📞 ژمارا مۆبایلی</label><input id="sPhone" dir="ltr"></div>
-        <div><label>💬 واتساپ (بێ +)</label><input id="sWa" dir="ltr" placeholder="9647500000000"></div>
+        <div><label>📞 ژمارا مۆبایلی</label><input id="sPhone" class="ltr" placeholder="+964 750 000 0000"></div>
+        <div><label>💬 واتساپ (بێ +)</label><input id="sWa" class="ltr" placeholder="9647500000000"></div>
       </div>
       <div class="row">
-        <div><label>لینکا لوگۆیێ (یان logo.jpg)</label><input id="sLogo" dir="ltr"></div>
-        <div><label>🎵 لینکا موزیکا گشتی (MP3)</label><input id="sMusic" dir="ltr"></div>
+        <div><label>لینکا لوگۆیێ (یان logo.jpg)</label><input id="sLogo" class="ltr"></div>
+        <div><label>🎵 لینکا موزیکا گشتی (MP3)</label><input id="sMusic" class="ltr" placeholder="https://..."></div>
       </div>
       <div class="row3">
-        <div><label>بەخێرهاتن (کوردی)</label><textarea id="wKu" dir="auto"></textarea></div>
-        <div><label>Welcome (English)</label><textarea id="wEn" dir="auto"></textarea></div>
-        <div><label>ترحيب (العربية)</label><textarea id="wAr" dir="auto"></textarea></div>
+        <div><label>بەخێرهاتن (کوردی)</label><textarea id="wKu"></textarea></div>
+        <div><label>Welcome (English)</label><textarea id="wEn" class="ltr"></textarea></div>
+        <div><label>ترحيب (العربية)</label><textarea id="wAr"></textarea></div>
       </div>
-      <button class="btn" onclick="saveShop()">💾 پاشەکەفتکرنا زانیارییان</button>
+      <button class="btn" onclick="saveShop()">💾 پاشەکەفتکرن</button>
     </div>
   </div>
 
-  <!-- 2. TEXTS & BUTTONS -->
-  <div id="tab-texts" class="panel">
-    <div class="card">
-      <h2>📝 دەستکاریکردنا هەمی دەق، سەردێر و دوگمەیان</h2>
-      <p style="font-size:.84rem;color:#5f7d78;margin-bottom:10px">ئەڤان هەمی نڤیسینێن سەر مینیوی (Kurdish / English / Arabic) دشێی بگوهۆڕی.</p>
-      <div id="textsForm"></div>
-      <button class="btn" onclick="saveTexts()">💾 پاشەکەفتکرنا دەقان</button>
-    </div>
-  </div>
-
-  <!-- 3. CATEGORIES -->
+  <!-- CATEGORIES -->
   <div id="tab-cats" class="panel">
     <div class="card">
-      <h2 id="catFormTitle">➕ زێدەکرنا کاتیگۆرییا نوی</h2>
-      <input type="hidden" id="cEditId">
+      <h2>➕ زێدەکرنا کاتیگۆرییا نوی</h2>
       <div class="row3">
-        <div><label>ID (ئینگلیزی کورت)</label><input id="cId" dir="ltr" placeholder="juice"></div>
+        <div><label>ID (ئینگلیزی کورت)</label><input id="cId" class="ltr" placeholder="juice"></div>
         <div><label>ئیمۆجی</label><input id="cEmoji" placeholder="🧃"></div>
-        <div><label>ناڤ (کوردی)</label><input id="cKu" dir="auto" placeholder="شەربەت"></div>
+        <div><label>ناڤ (کوردی)</label><input id="cKu" placeholder="شەربەت"></div>
       </div>
       <div class="row3">
-        <div><label>Name (EN)</label><input id="cEn" dir="auto"></div>
-        <div><label>الاسم (AR)</label><input id="cAr" dir="auto"></div>
-        <div><label>ژێر نڤیسین (وەک: سارد و تازە)</label><input id="cSub" dir="auto"></div>
+        <div><label>Name (EN)</label><input id="cEn" class="ltr"></div>
+        <div><label>الاسم (AR)</label><input id="cAr"></div>
+        <div><label>وەسف (کوردی)</label><input id="cSub" placeholder="سارد و تازە"></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="catSaveBtn" onclick="saveCat()">➕ زێدەکرن</button>
-        <button class="btn-red hidden" id="catCancelBtn" onclick="cancelCatEdit()">پاشگەزبوون</button>
-      </div>
+      <button class="btn" onclick="addCat()">➕ زێدەکرن</button>
       <table>
         <thead><tr><th>ئیمۆجی</th><th>ناڤ (KU/EN/AR)</th><th>کردار</th></tr></thead>
         <tbody id="catTb"></tbody>
@@ -140,36 +145,35 @@ th{color:#5f7d78;font-size:.76rem}
     </div>
   </div>
 
-  <!-- 4. PRODUCTS -->
+  <!-- PRODUCTS -->
   <div id="tab-prods" class="panel">
     <div class="card">
       <h2 id="prodFormTitle">➕ زێدەکرنا بەرهەمێ نوی</h2>
-      <input type="hidden" id="pEditId">
       <div class="row">
         <div><label>کاتیگۆری</label><select id="pCat"></select></div>
-        <div><label>نرخ (دینار) *</label><input id="pPrice" type="number" dir="ltr"></div>
+        <div><label>نرخ (دینار) *</label><input id="pPrice" type="text" inputmode="decimal" class="ltr"></div>
       </div>
       <div class="row3">
-        <div><label>Badge (Popular/Royal...)</label><input id="pBadge" dir="auto"></div>
+        <div><label>Badge (Popular/Royal...)</label><input id="pBadge" class="ltr"></div>
         <div><label>ئیمۆجی (ئەگەر وێنە نەبیت)</label><input id="pEmoji" placeholder="🍰"></div>
-        <div><label>🎵 موزیکێ ئایتمی (MP3)</label><input id="pMusic" dir="ltr"></div>
+        <div><label>🎵 موزیکێ ئایتمی (MP3)</label><input id="pMusic" class="ltr" placeholder="https://..."></div>
       </div>
-      <label>🖼️ لینکا وێنەی (URL) — یان ل خوارێ وێنە ژ مۆبایلێ هەلبژێرە</label>
-      <input id="pImg" dir="ltr" placeholder="https://...">
+      <label>🖼️ لینکا وێنەی (URL) — یان ل خوارێ وێنە هەلبژێرە</label>
+      <input id="pImg" class="ltr" placeholder="https://...">
       <input type="file" accept="image/*" onchange="uploadImg(event)" style="padding:8px;background:#fff">
       <div class="row3">
-        <div><label>ناڤ (کوردی) *</label><input id="pKu" dir="auto"></div>
-        <div><label>Name (EN)</label><input id="pEn" dir="auto"></div>
-        <div><label>الاسم (AR)</label><input id="pAr" dir="auto"></div>
+        <div><label>ناڤ (کوردی) *</label><input id="pKu"></div>
+        <div><label>Name (EN)</label><input id="pEn" class="ltr"></div>
+        <div><label>الاسم (AR)</label><input id="pAr"></div>
       </div>
       <div class="row3">
-        <div><label>وەسف (کوردی)</label><textarea id="dKu" dir="auto"></textarea></div>
-        <div><label>Desc (EN)</label><textarea id="dEn" dir="auto"></textarea></div>
-        <div><label>الوصف (AR)</label><textarea id="dAr" dir="auto"></textarea></div>
+        <div><label>وەسف (کوردی)</label><textarea id="dKu"></textarea></div>
+        <div><label>Desc (EN)</label><textarea id="dEn" class="ltr"></textarea></div>
+        <div><label>الوصف (AR)</label><textarea id="dAr"></textarea></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="prodSaveBtn" onclick="saveProd()">➕ زێدەکرنا بەرهەمی</button>
-        <button class="btn-red hidden" id="prodCancelBtn" onclick="cancelProdEdit()">پاشگەزبوون</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn" id="prodSubmitBtn" onclick="addProd()">➕ زێدەکرنا بەرهەمی</button>
+        <button class="btn-sm hidden" id="prodCancelBtn" onclick="cancelEditProd()">✖️ پاشگەزبوون</button>
       </div>
       <table>
         <thead><tr><th>وێنە</th><th>ناڤ</th><th>کاتیگۆری</th><th>نرخ</th><th>کردار</th></tr></thead>
@@ -178,22 +182,18 @@ th{color:#5f7d78;font-size:.76rem}
     </div>
   </div>
 
-  <!-- 5. SOCIALS -->
+  <!-- SOCIALS -->
   <div id="tab-socials" class="panel">
     <div class="card">
-      <h2 id="soFormTitle">📱 ئایکۆنێن بارێ خوارێ</h2>
-      <input type="hidden" id="soEditIdx">
+      <h2>📱 ئایکۆنێن خوارێ</h2>
       <div class="row3">
-        <div><label>ID</label><input id="soId" dir="ltr" placeholder="insta"></div>
-        <div><label>ناڤ</label><input id="soName" dir="auto" placeholder="Instagram"></div>
+        <div><label>ID</label><input id="soId" class="ltr" placeholder="insta"></div>
+        <div><label>ناڤ</label><input id="soName" placeholder="Instagram"></div>
         <div><label>ئیمۆجی</label><input id="soIcon" placeholder="📷"></div>
       </div>
       <label>لینک (URL)</label>
-      <input id="soUrl" dir="ltr" placeholder="https://...">
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="soSaveBtn" onclick="saveSocial()">➕ زێدەکرن</button>
-        <button class="btn-red hidden" id="soCancelBtn" onclick="cancelSocialEdit()">پاشگەزبوون</button>
-      </div>
+      <input id="soUrl" class="ltr" placeholder="https://...">
+      <button class="btn" onclick="addSocial()">➕ زێدەکرن</button>
       <table>
         <thead><tr><th>ئیمۆجی</th><th>ناڤ</th><th>لینک</th><th>کردار</th></tr></thead>
         <tbody id="soTb"></tbody>
@@ -201,73 +201,51 @@ th{color:#5f7d78;font-size:.76rem}
     </div>
   </div>
 
-  <!-- 6. BACKUP -->
-  <div id="tab-backup" class="panel">
+  <!-- PUBLISH TO GITHUB -->
+  <div id="tab-publish" class="panel">
     <div class="card">
+      <h2>🚀 بڵاوکرنا گوهۆڕینان ل GitHub</h2>
+      <p style="font-size:.85rem;color:#687d78;margin-bottom:12px">
+        بۆ کو گوهۆڕین ب خۆ بچنە سەر ماڵپەڕێ تە (Live):
+      </p>
+      <div class="row">
+        <div><label>GitHub Username</label><input id="ghOwner" class="ltr" placeholder="rosselsweets"></div>
+        <div><label>Repository Name</label><input id="ghRepo" class="ltr" placeholder="Rosselsweets1995"></div>
+      </div>
+      <label>GitHub Token (PAT) — بۆ پاشەکەفتکرنا ئۆتۆماتیک</label>
+      <input id="ghToken" type="password" class="ltr" placeholder="github_pat_...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn-gold" onclick="publishToGitHub()">🚀 پاشەکەفت و بڵاوکرن (Live)</button>
+        <button class="btn" onclick="saveGHSettings()">💾 پاراستنا زانیارییان</button>
+      </div>
+      <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
       <h2>📥 Import / Reset</h2>
       <input type="file" accept=".json" onchange="importJSON(event)" style="padding:8px;background:#fff">
-      <button class="btn-red" style="margin-top:10px" onclick="resetData()">🔄 گەڕاندن بۆ بنەوە (Default)</button>
+      <button class="btn-red" style="margin-top:10px" onclick="resetData()">🔄 گەڕاندن بۆ بنەڕەت</button>
     </div>
   </div>
 </div>
 
 </div>
+
+<!-- VIRTUAL KURDISH KEYBOARD -->
+<button id="vkToggleBtn" onclick="toggleVK()">⌨️ کیبۆردی کوردی</button>
+<div id="vkBar" class="vk-hidden">
+  <div class="vk-head">
+    <span class="vk-title">⌨️ کیبۆردا کوردی (سۆرانی / بادینی)</span>
+    <div class="vk-modes">
+      <button class="vk-mode active" id="vkModeKu" onclick="setVKLayout('ku')">کوردی</button>
+      <button class="vk-mode" id="vkModeEn" onclick="setVKLayout('en')">English</button>
+      <button class="vk-mode" id="vkModeSym" onclick="setVKLayout('sym')">123#</button>
+      <button class="vk-mode" onclick="toggleVK()">✕</button>
+    </div>
+  </div>
+  <div class="vk-rows" id="vkRows"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-
-const DEFAULT_UI = {
-  enter:"چوونە ژوورێ مینیوی ↓", call:"پەیوەندی راستەوخۆ",
-  search:"گەڕان ل بەرهەمان...", all:"هەمی",
-  cart:"سەبەتە", total:"کۆی گشتی", cur:"دینار", order:"داوا بکە ب واتساپ",
-  add:"زێدەکرن", added:"هاتە زێدەکرن بۆ سەبەتەی", noRes:"هیچ بەرهەم نەهاتە دیتن",
-  emptyCart:"سەبەتەیا تە ڤالایە", req:"تکایە ناو، ژمارە و ناڤنیشانێ پڕ بکە",
-  orderMsg:"داواکارییەکا نوێ", items:"بەرهەم", nameL:"ناو", phoneL:"ژمارە", locL:"ناڤنیشان",
-  itemsCount:"بەرهەم", heroKicker:"ROSSEL SWEETS 1995",
-  heroTitle:"مینویا دیجیتال یا لۆکس", heroStatus:"کراوە • خزمەتگوزاری خێرا",
-  heroSub:"تامێن ڕەسەن، حلوایاتێن تازە، کێک، بەقلاوا، شەربەت و چوکلێت — داواکردن ب واتساپ.",
-  estText:"EST. 1995 • DUMIZ", brandSub:"LUXURY PATISSERIE • 1995",
-  adminHeading:"⚙️ Admin — Rossel Sweets", btnViewMenu:"👁️ مینیو ببینە",
-  btnDownloadJson:"💾 دابەزاندنا data.json", cartTitle:"سەبەتەیا تە",
-  modalAdd:"زێدەکرن بۆ سەبەتەی", aiTitle:"🤖 AI & Support — Rossel Sweets",
-  aiPh:"پرسیار یان گازندەیا خۆ بنڤیسە...", aiSend:"فرێدان",
-  adminBtnAddCat:"➕ زێدەکرن", adminBtnAddProd:"➕ زێدەکرن", adminBtnAddSocial:"➕ زێدەکرن"
-};
-
-const TEXT_FIELDS = [
-  ["heroKicker","Hero Kicker (سەرێ بەشێ لۆکس)"],
-  ["heroTitle","Hero Title (سەردێرێ گەورە)"],
-  ["heroSub","Hero Subtitle (وەسفا سەرەکی)"],
-  ["heroStatus","Hero Status (خەتێ ژێرە)"],
-  ["estText","Est. 1995 • DUMIZ"],
-  ["brandSub","Brand Sub (ژێر ناڤێ دوکانێ)"],
-  ["enter","دوگمەیا چوونە ژوورێ (Welcome)"],
-  ["call","Call Us (Welcome)"],
-  ["search","Placeholder یا گەڕانێ"],
-  ["all","دوگمەیا هەمی (All)"],
-  ["cart","ناڤێ سەبەتەی"],
-  ["cartTitle","سەردێرێ سەبەتەی"],
-  ["total","کۆی گشتی"],
-  ["cur","پارە / دینار"],
-  ["order","دوگمەیا داواکردنێ (واتساپ)"],
-  ["add","دوگمەیا زێدەکرنێ (کارت)"],
-  ["modalAdd","دوگمەیا زێدەکرنێ (مۆدال)"],
-  ["added","پەیامێ هاتە زێدەکرن"],
-  ["itemsCount","پەیڤا بەرهەم/ئایتم"],
-  ["emptyCart","سەبەتە ڤالایە"],
-  ["req","پەیامێ پڕکرنێ"],
-  ["aiTitle","سەردێرێ AI"],
-  ["aiPh","Placeholder یا AI"],
-  ["aiSend","دوگمەیا AI"],
-  ["adminHeading","سەردێرێ Admin"],
-  ["btnViewMenu","دوگمەیا Admin: مینیو ببینە"],
-  ["btnDownloadJson","دوگمەیا Admin: دابەزاندنا data.json"],
-  ["adminBtnAddCat","دوگمەیا زێدەکرنا کاتیگۆرییێ"],
-  ["adminBtnAddProd","دوگمەیا زێدەکرنا بەرهەمی"],
-  ["adminBtnAddSocial","دوگمەیا زێدەکرنا سۆشیالی"]
-];
-
 const DEFAULT_DATA = {
   shop:{
     name:"Rossel Sweets Dumiz", tag:"Est. 1995", logo:"logo.jpg",
@@ -276,41 +254,6 @@ const DEFAULT_DATA = {
       ku:"تامێن ڕەسەن و حلوایاتێن لۆکس، ب دەستێن شارەزا و ب بەرهەمێن هەرە تازە ژ سالا ١٩٩٥ ڤە.",
       en:"Authentic flavors & luxury sweets, handcrafted with the finest fresh ingredients since 1995.",
       ar:"نكهات أصيلة وحلويات فاخرة، محضرة بأجود المكونات الطازجة منذ عام 1995."
-    }
-  },
-  ui:{
-    ku:{ ...DEFAULT_UI },
-    en:{
-      enter:"Enter Menu ↓", call:"Direct Call", search:"Search cakes, sweets, drinks...", all:"All",
-      cart:"Cart", total:"Total", cur:"IQD", order:"Order via WhatsApp",
-      add:"Add to Cart", added:"Added to cart", noRes:"No items found",
-      emptyCart:"Your cart is empty", req:"Please fill name, phone & address",
-      orderMsg:"New Order", items:"Items", nameL:"Name", phoneL:"Phone", locL:"Address",
-      itemsCount:"items", heroKicker:"ROSSEL SWEETS 1995",
-      heroTitle:"Luxury Digital Menu", heroStatus:"Open • Fast Service",
-      heroSub:"Authentic flavors, fresh sweets, cakes, baklava, sharbat & chocolate — order via WhatsApp.",
-      estText:"EST. 1995 • DUMIZ", brandSub:"LUXURY PATISSERIE • 1995",
-      adminHeading:"⚙️ Admin — Rossel Sweets", btnViewMenu:"👁️ View Menu",
-      btnDownloadJson:"💾 Download data.json", cartTitle:"Your Cart",
-      modalAdd:"Add to Cart", aiTitle:"🤖 AI & Support — Rossel Sweets",
-      aiPh:"Ask a question or write a complaint...", aiSend:"Send",
-      adminBtnAddCat:"➕ Add", adminBtnAddProd:"➕ Add", adminBtnAddSocial:"➕ Add"
-    },
-    ar:{
-      enter:"الدخول إلى القائمة ↓", call:"اتصال مباشر", search:"ابحث عن الكيك، الحلويات، المشروبات...", all:"الكل",
-      cart:"السلة", total:"المجموع", cur:"دينار", order:"اطلب عبر واتساب",
-      add:"أضف إلى السلة", added:"أضيف إلى السلة", noRes:"لا توجد منتجات",
-      emptyCart:"سلتك فارغة", req:"يرجى ملء الاسم والهاتف والعنوان",
-      orderMsg:"طلب جديد", items:"المنتجات", nameL:"الاسم", phoneL:"الهاتف", locL:"العنوان",
-      itemsCount:"منتج", heroKicker:"ROSSEL SWEETS 1995",
-      heroTitle:"قائمة رقمية فاخرة", heroStatus:"مفتوح • خدمة سريعة",
-      heroSub:"نكهات أصيلة، حلويات طازجة، كيك، بقلاوة، شربات وشوكولاتة — اطلب عبر واتساب.",
-      estText:"EST. 1995 • DUMIZ", brandSub:"LUXURY PATISSERIE • 1995",
-      adminHeading:"⚙️ Admin — Rossel Sweets", btnViewMenu:"👁️ عرض القائمة",
-      btnDownloadJson:"💾 تحميل data.json", cartTitle:"سلة الطلبات",
-      modalAdd:"أضف إلى السلة", aiTitle:"🤖 AI & Support — Rossel Sweets",
-      aiPh:"اسأل أو اكتب شكوى...", aiSend:"إرسال",
-      adminBtnAddCat:"➕ إضافة", adminBtnAddProd:"➕ إضافة", adminBtnAddSocial:"➕ إضافة"
     }
   },
   categories:[
@@ -340,31 +283,33 @@ const DEFAULT_DATA = {
 };
 
 let data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let editingProdId = null;
 
+function $(id){ return document.getElementById(id); }
+function toEnNum(v){
+  return String(v||"")
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+}
 function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function toast(m){
-  const el = $("toast"); el.textContent = m; el.classList.add("show");
+  const el = $("toast");
+  el.textContent = m; el.classList.add("show");
   clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("show"), 2400);
 }
 
 async function loadInitial(){
   try{
     const res = await fetch("data.json?t=" + Date.now());
-    if(res.ok){
-      const j = await res.json();
-      data = Object.assign({}, DEFAULT_DATA, j);
-      data.ui = data.ui || {};
-      ["ku","en","ar"].forEach(l=>{
-        data.ui[l] = Object.assign({}, DEFAULT_UI, DEFAULT_DATA.ui[l], data.ui[l]||{});
-      });
-    }
+    if(res.ok) data = await res.json();
   }catch(e){}
   loadAll();
 }
 
 function checkPin(){
-  if($("pinInput").value.trim() === "1995"){
+  const val = toEnNum($("pinInput").value.trim());
+  if(val === "1995"){
     $("pinBox").classList.add("hidden");
     $("adminPanel").classList.remove("hidden");
     loadInitial();
@@ -386,140 +331,56 @@ function markChanged(){
 
 function loadAll(){
   const s = data.shop || {};
-  $("sName").value = s.name||"";
-  $("sTag").value = s.tag||"";
-  $("sPhone").value = s.phone||"";
-  $("sWa").value = s.whatsapp||"";
-  $("sLogo").value = s.logo||"";
-  $("sMusic").value = s.bgMusic||"";
+  $("sName").value = s.name||""; $("sTag").value = s.tag||"";
+  $("sPhone").value = s.phone||""; $("sWa").value = s.whatsapp||"";
+  $("sLogo").value = s.logo||""; $("sMusic").value = s.bgMusic||"";
   const w = s.welcome || {};
-  $("wKu").value = w.ku||"";
-  $("wEn").value = w.en||"";
-  $("wAr").value = w.ar||"";
+  $("wKu").value = w.ku||""; $("wEn").value = w.en||""; $("wAr").value = w.ar||"";
 
-  renderTextsForm();
-  renderCats();
-  renderProds();
-  renderSocials();
+  $("ghOwner").value = safeGet("gh_owner") || "rosselsweets";
+  $("ghRepo").value = safeGet("gh_repo") || "Rosselsweets1995";
+  $("ghToken").value = safeGet("gh_token") || "";
+
+  renderCats(); renderProds(); renderSocials();
 }
 
 function saveShop(){
   const s = data.shop = data.shop || {};
   s.name = $("sName").value.trim() || "Rossel Sweets Dumiz";
   s.tag = $("sTag").value.trim() || "Est. 1995";
-  s.phone = $("sPhone").value.trim();
-  s.whatsapp = $("sWa").value.trim();
+  s.phone = toEnNum($("sPhone").value.trim());
+  s.whatsapp = toEnNum($("sWa").value.trim());
   s.logo = $("sLogo").value.trim() || "logo.jpg";
   s.bgMusic = $("sMusic").value.trim();
   s.welcome = {ku:$("wKu").value, en:$("wEn").value, ar:$("wAr").value};
   markChanged(); toast("✅ زانیاری هاتنە پاراستن");
 }
 
-/* TEXTS FORM */
-function renderTextsForm(){
-  const box = $("textsForm");
-  box.innerHTML = "";
-  const ku = data.ui?.ku || DEFAULT_UI;
-  const en = data.ui?.en || DEFAULT_DATA.ui.en;
-  const ar = data.ui?.ar || DEFAULT_DATA.ui.ar;
-
-  TEXT_FIELDS.forEach(([key, label])=>{
-    const div = document.createElement("div");
-    div.className = "card";
-    div.style.padding = "14px";
-    div.style.marginBottom = "12px";
-    div.innerHTML = `<h3 style="font-size:.95rem;color:#063b34;margin-bottom:8px">${label}</h3>
-      <div class="row3">
-        <div><label>کوردی</label><input dir="auto" data-ui-key="${key}" data-ui-lang="ku" value="${(ku[key]||"").replace(/"/g,'&quot;')}"></div>
-        <div><label>English</label><input dir="auto" data-ui-key="${key}" data-ui-lang="en" value="${(en[key]||"").replace(/"/g,'&quot;')}"></div>
-        <div><label>العربية</label><input dir="auto" data-ui-key="${key}" data-ui-lang="ar" value="${(ar[key]||"").replace(/"/g,'&quot;')}"></div>
-      </div>`;
-    box.appendChild(div);
-  });
-}
-function saveTexts(){
-  data.ui = data.ui || {ku:{},en:{},ar:{}};
-  document.querySelectorAll("[data-ui-key]").forEach(inp=>{
-    const key = inp.dataset.uiKey;
-    const lang = inp.dataset.uiLang;
-    data.ui[lang] = data.ui[lang] || {};
-    data.ui[lang][key] = inp.value;
-  });
-  markChanged();
-  toast("✅ دەق و دوگمە هاتنە پاراستن");
-}
-
-/* CATEGORIES */
 function renderCats(){
-  $("pCat").innerHTML = "";
-  $("catTb").innerHTML = "";
+  $("pCat").innerHTML = ""; $("catTb").innerHTML = "";
   (data.categories||[]).forEach(c=>{
     const o = document.createElement("option");
-    o.value = c.id;
-    o.textContent = (c.emoji||"") + " " + (c.name?.ku || c.id);
+    o.value = c.id; o.textContent = (c.emoji||"")+" "+c.name.ku;
     $("pCat").appendChild(o);
-
     const tr = document.createElement("tr");
     tr.innerHTML = `<td style="font-size:1.4rem">${c.emoji||"🏷️"}</td>
-      <td><b>${c.name?.ku||""}</b><br><small style="color:#5f7d78">${c.name?.en||""} • ${c.name?.ar||""}</small></td>
-      <td>
-        <button class="btn-sm" onclick="editCat('${c.id}')">✏️</button>
-        <button class="btn-red" onclick="delCat('${c.id}')">🗑️</button>
-      </td>`;
+      <td><b>${c.name.ku}</b><br><small style="color:#687d78">${c.name.en||""} • ${c.name.ar||""}</small></td>
+      <td><button class="btn-red" onclick="delCat('${c.id}')">ژێببە</button></td>`;
     $("catTb").appendChild(tr);
   });
 }
-function saveCat(){
-  const editId = $("cEditId").value;
+function addCat(){
   const id = $("cId").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"_");
   const ku = $("cKu").value.trim();
   if(!id || !ku) return toast("⚠️ ID و ناڤێ کوردی پڕ بکە");
-
-  const obj = {
-    id,
-    emoji: $("cEmoji").value.trim() || "🍽️",
-    name: { ku, en: $("cEn").value.trim()||ku, ar: $("cAr").value.trim()||ku },
-    sub: { ku: $("cSub").value.trim(), en: $("cSub").value.trim(), ar: $("cSub").value.trim() }
-  };
-
-  if(editId){
-    const idx = data.categories.findIndex(c=>c.id===editId);
-    if(idx > -1){
-      data.categories[idx] = obj;
-      if(editId !== id){
-        data.products.forEach(p=>{ if(p.cat===editId) p.cat = id; });
-      }
-    }
-    cancelCatEdit();
-    toast("✅ کاتیگۆری هاتە دەستکاریکردن");
-  } else {
-    if(data.categories.find(c=>c.id===id)) return toast("⚠️ ئەڤ ID هەیە");
-    data.categories.push(obj);
-    toast("✅ کاتیگۆری هاتە زێدەکرن");
-  }
+  if((data.categories||[]).find(c=>c.id===id)) return toast("⚠️ ئەڤ ID هەیە");
+  data.categories.push({
+    id, emoji:$("cEmoji").value.trim()||"🍽️",
+    name:{ku, en:$("cEn").value.trim()||ku, ar:$("cAr").value.trim()||ku},
+    sub:{ku:$("cSub").value.trim(), en:$("cSub").value.trim(), ar:$("cSub").value.trim()}
+  });
   $("cId").value=$("cEmoji").value=$("cKu").value=$("cEn").value=$("cAr").value=$("cSub").value="";
-  markChanged(); renderCats();
-}
-function editCat(id){
-  const c = data.categories.find(x=>x.id===id); if(!c) return;
-  $("cEditId").value = c.id;
-  $("cId").value = c.id;
-  $("cEmoji").value = c.emoji || "";
-  $("cKu").value = c.name?.ku || "";
-  $("cEn").value = c.name?.en || "";
-  $("cAr").value = c.name?.ar || "";
-  $("cSub").value = c.sub?.ku || "";
-  $("catFormTitle").textContent = "✏️ دەستکاریکردنا کاتیگۆرییێ";
-  $("catSaveBtn").textContent = "💾 پاشەکەفتکرنا دەستکارییێ";
-  $("catCancelBtn").classList.remove("hidden");
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-function cancelCatEdit(){
-  $("cEditId").value = "";
-  $("cId").value=$("cEmoji").value=$("cKu").value=$("cEn").value=$("cAr").value=$("cSub").value="";
-  $("catFormTitle").textContent = "➕ زێدەکرنا کاتیگۆرییا نوی";
-  $("catSaveBtn").textContent = "➕ زێدەکرن";
-  $("catCancelBtn").classList.add("hidden");
+  markChanged(); renderCats(); toast("✅ کاتیگۆری هاتە زێدەکرن");
 }
 function delCat(id){
   if(!confirm("کاتیگۆری و بەرهەمێن وێ ژێببە؟")) return;
@@ -528,7 +389,6 @@ function delCat(id){
   markChanged(); renderCats(); renderProds(); toast("🗑️ هاتە ژێبرن");
 }
 
-/* IMAGE UPLOAD */
 function uploadImg(e){
   const f = e.target.files[0]; if(!f) return;
   const r = new FileReader();
@@ -549,7 +409,6 @@ function uploadImg(e){
   r.readAsDataURL(f);
 }
 
-/* PRODUCTS */
 function renderProds(){
   $("prodTb").innerHTML = "";
   (data.products||[]).forEach(p=>{
@@ -558,8 +417,8 @@ function renderProds(){
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>${thumb}</td>
-      <td><b>${p.name?.ku||""}</b></td>
-      <td>${cat ? cat.name?.ku : p.cat}</td>
+      <td><b>${p.name.ku}</b></td>
+      <td>${cat?cat.name.ku:p.cat}</td>
       <td>${Number(p.price).toLocaleString()}</td>
       <td>
         <button class="btn-sm" onclick="editProd(${p.id})">✏️</button>
@@ -568,132 +427,106 @@ function renderProds(){
     $("prodTb").appendChild(tr);
   });
 }
-function saveProd(){
-  const editId = $("pEditId").value ? Number($("pEditId").value) : null;
-  const ku = $("pKu").value.trim();
-  const price = parseFloat($("pPrice").value);
-  if(!ku || !price) return toast("⚠️ ناڤ و نرخ پڕ بکە");
 
-  const obj = {
-    id: editId || Date.now(),
+function addProd(){
+  const ku = $("pKu").value.trim();
+  const price = parseFloat(toEnNum($("pPrice").value));
+  if(!ku || isNaN(price) || price <= 0) return toast("⚠️ ناڤ و نرخ ب دروستی پڕ بکە");
+
+  const itemData = {
     cat: $("pCat").value,
     price,
     badge: $("pBadge").value.trim(),
-    emoji: $("pEmoji").value.trim() || "🍬",
+    emoji: $("pEmoji").value.trim()||"🍬",
     music: $("pMusic").value.trim(),
     img: $("pImg").value.trim(),
-    name: { ku, en: $("pEn").value.trim()||ku, ar: $("pAr").value.trim()||ku },
-    desc: { ku: $("dKu").value, en: $("dEn").value||$("dKu").value, ar: $("dAr").value||$("dKu").value }
+    name:{ku, en:$("pEn").value.trim()||ku, ar:$("pAr").value.trim()||ku},
+    desc:{ku:$("dKu").value, en:$("dEn").value||$("dKu").value, ar:$("dAr").value||$("dKu").value}
   };
 
-  if(editId){
-    const idx = data.products.findIndex(x=>x.id===editId);
-    if(idx>-1) data.products[idx] = obj;
-    cancelProdEdit();
-    toast("✅ بەرهەم هاتە دەستکاریکردن");
+  if(editingProdId !== null){
+    const idx = (data.products||[]).findIndex(x=>x.id===editingProdId);
+    if(idx > -1){
+      itemData.id = editingProdId;
+      data.products[idx] = itemData;
+    }
+    cancelEditProd(false);
+    markChanged(); renderProds(); toast("✅ بەرهەم هاتە دەستکاریکردن");
   } else {
-    data.products.push(obj);
-    toast("✅ بەرهەم هاتە زێدەکرن");
+    itemData.id = Date.now();
+    data.products.push(itemData);
+    clearProdForm();
+    markChanged(); renderProds(); toast("✅ بەرهەم هاتە زێدەکرن");
   }
-
-  ["pKu","pEn","pAr","pPrice","pBadge","pEmoji","pMusic","pImg","dKu","dEn","dAr"].forEach(id=>$(id).value="");
-  markChanged(); renderProds();
 }
+
+function clearProdForm(){
+  $("pKu").value=$("pEn").value=$("pAr").value=$("pPrice").value=$("pBadge").value="";
+  $("pEmoji").value=$("pMusic").value=$("pImg").value=$("dKu").value=$("dEn").value=$("dAr").value="";
+}
+
 function editProd(id){
-  const p = data.products.find(x=>x.id===id); if(!p) return;
-  $("pEditId").value = p.id;
+  const p = (data.products||[]).find(x=>x.id===id); if(!p) return;
+  editingProdId = id;
   $("pCat").value = p.cat;
   $("pPrice").value = p.price;
-  $("pBadge").value = p.badge || "";
-  $("pEmoji").value = p.emoji || "";
-  $("pMusic").value = p.music || "";
-  $("pImg").value = p.img || "";
-  $("pKu").value = p.name?.ku || "";
-  $("pEn").value = p.name?.en || "";
-  $("pAr").value = p.name?.ar || "";
-  $("dKu").value = p.desc?.ku || "";
-  $("dEn").value = p.desc?.en || "";
-  $("dAr").value = p.desc?.ar || "";
-  $("prodFormTitle").textContent = "✏️ دەستکاریکردنا بەرهەمی";
-  $("prodSaveBtn").textContent = "💾 پاشەکەفتکرنا دەستکارییێ";
+  $("pBadge").value = p.badge||"";
+  $("pEmoji").value = p.emoji||"";
+  $("pMusic").value = p.music||"";
+  $("pImg").value = p.img||"";
+  $("pKu").value = p.name?.ku||"";
+  $("pEn").value = p.name?.en||"";
+  $("pAr").value = p.name?.ar||"";
+  $("dKu").value = p.desc?.ku||"";
+  $("dEn").value = p.desc?.en||"";
+  $("dAr").value = p.desc?.ar||"";
+  $("prodFormTitle").textContent = "✏️ دەستکاریکرنا بەرهەمی";
+  $("prodSubmitBtn").textContent = "💾 پاشەکەفتکرنا دەستکاری";
   $("prodCancelBtn").classList.remove("hidden");
-  window.scrollTo({top:0, behavior:"smooth"});
+  showTab('prods', document.querySelectorAll('.tab')[2]);
+  window.scrollTo({top:0, behavior:'smooth'});
 }
-function cancelProdEdit(){
-  $("pEditId").value = "";
-  ["pKu","pEn","pAr","pPrice","pBadge","pEmoji","pMusic","pImg","dKu","dEn","dAr"].forEach(id=>$(id).value="");
+
+function cancelEditProd(showToast=true){
+  editingProdId = null;
+  clearProdForm();
   $("prodFormTitle").textContent = "➕ زێدەکرنا بەرهەمێ نوی";
-  $("prodSaveBtn").textContent = "➕ زێدەکرنا بەرهەمی";
+  $("prodSubmitBtn").textContent = "➕ زێدەکرنا بەرهەمی";
   $("prodCancelBtn").classList.add("hidden");
+  if(showToast) toast("پاشگەزبوو");
 }
+
 function delProd(id){
   if(!confirm("بەرهەم ژێببە؟")) return;
   data.products = data.products.filter(p=>p.id!==id);
+  if(editingProdId === id) cancelEditProd(false);
   markChanged(); renderProds(); toast("🗑️ هاتە ژێبرن");
 }
 
-/* SOCIALS */
 function renderSocials(){
   $("soTb").innerHTML = "";
   (data.socials||[]).forEach((s,i)=>{
     const tr = document.createElement("tr");
     tr.innerHTML = `<td style="font-size:1.3rem">${s.icon||"🔗"}</td>
       <td>${s.name}</td>
-      <td style="font-size:.74rem;word-break:break-all">${s.url||""}</td>
-      <td>
-        <button class="btn-sm" onclick="editSocial(${i})">✏️</button>
-        <button class="btn-red" onclick="delSocial(${i})">🗑️</button>
-      </td>`;
+      <td style="font-size:.74rem;word-break:break-all;direction:ltr;text-align:left">${s.url||""}</td>
+      <td><button class="btn-red" onclick="delSocial(${i})">ژێببە</button></td>`;
     $("soTb").appendChild(tr);
   });
 }
-function saveSocial(){
-  const editIdx = $("soEditIdx").value;
+function addSocial(){
+  const id = $("soId").value.trim() || ("app_"+Date.now());
   const name = $("soName").value.trim();
   if(!name) return toast("⚠️ ناڤێ ئەپی بنڤیسە");
-
-  const obj = {
-    id: $("soId").value.trim() || ("app_"+Date.now()),
-    name,
-    icon: $("soIcon").value.trim() || "🔗",
-    url: $("soUrl").value.trim() || "#"
-  };
-
-  if(editIdx !== ""){
-    data.socials[Number(editIdx)] = obj;
-    cancelSocialEdit();
-    toast("✅ سۆشیال هاتە دەستکاریکردن");
-  } else {
-    data.socials.push(obj);
-    toast("✅ سۆشیال هاتە زێدەکرن");
-  }
+  data.socials.push({id, name, icon:$("soIcon").value.trim()||"🔗", url:$("soUrl").value.trim()||"#"});
   $("soId").value=$("soName").value=$("soIcon").value=$("soUrl").value="";
-  markChanged(); renderSocials();
-}
-function editSocial(i){
-  const s = data.socials[i]; if(!s) return;
-  $("soEditIdx").value = i;
-  $("soId").value = s.id || "";
-  $("soName").value = s.name || "";
-  $("soIcon").value = s.icon || "";
-  $("soUrl").value = s.url || "";
-  $("soFormTitle").textContent = "✏️ دەستکاریکردنا سۆشیالی";
-  $("soSaveBtn").textContent = "💾 پاشەکەفتکرن";
-  $("soCancelBtn").classList.remove("hidden");
-}
-function cancelSocialEdit(){
-  $("soEditIdx").value = "";
-  $("soId").value=$("soName").value=$("soIcon").value=$("soUrl").value="";
-  $("soFormTitle").textContent = "📱 ئایکۆنێن بارێ خوارێ";
-  $("soSaveBtn").textContent = "➕ زێدەکرن";
-  $("soCancelBtn").classList.add("hidden");
+  markChanged(); renderSocials(); toast("✅ هاتە زێدەکرن");
 }
 function delSocial(i){
   data.socials.splice(i,1);
   markChanged(); renderSocials(); toast("🗑️ هاتە ژێبرن");
 }
 
-/* BACKUP */
 function downloadJSON(){
   const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
   const a = document.createElement("a");
@@ -714,11 +547,181 @@ function importJSON(e){
   r.readAsText(f);
 }
 function resetData(){
-  if(!confirm("هەمی داتا بگەڕێنە بۆ بنەوە؟")) return;
+  if(!confirm("هەمی داتا بگەڕێنە بۆ بنەڕەت؟")) return;
   data = JSON.parse(JSON.stringify(DEFAULT_DATA));
   markChanged(); loadAll(); toast("🔄 هاتە گەڕاندن");
 }
 
+function saveGHSettings(){
+  safeSet("gh_owner", $("ghOwner").value.trim());
+  safeSet("gh_repo", $("ghRepo").value.trim());
+  safeSet("gh_token", $("ghToken").value.trim());
+  toast("✅ زانیاریێن GitHub هاتنە پاراستن");
+}
+async function publishToGitHub(){
+  const owner = $("ghOwner").value.trim();
+  const repo = $("ghRepo").value.trim();
+  const token = $("ghToken").value.trim();
+  if(!owner || !repo || !token) return toast("⚠️ Username، Repo و Token پڕ بکە");
+  saveGHSettings();
+  $("saveStatus").textContent = "⏳ د خەریکە بڵاو دبیت...";
+  try{
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
+    let sha = null;
+    const getRes = await fetch(apiUrl + "?t=" + Date.now(), {
+      headers: { "Authorization": "Bearer " + token }
+    });
+    if(getRes.ok){
+      const j = await getRes.json();
+      sha = j.sha;
+    }
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+    const body = {
+      message: "Update menu data.json from Admin",
+      content,
+      branch: "main"
+    };
+    if(sha) body.sha = sha;
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+    if(putRes.ok){
+      $("saveStatus").textContent = "✅ هاتە بڵاوکرن! (1-2 خولەک تا ماڵپەڕ نوی ببیت)";
+      $("saveStatus").className = "badge-ok";
+      toast("🚀 ب سەرکەفتی بڵاو بوو!");
+    } else {
+      const err = await putRes.text();
+      toast("❌ کێشە: " + err.slice(0,60));
+    }
+  }catch(e){
+    toast("❌ کێشەیا تۆڕێ: " + e.message);
+  }
+}
+
+/* =========================================================
+   VIRTUAL KURDISH KEYBOARD LOGIC
+   ========================================================= */
+let vkTarget = null;
+let vkLayout = 'ku';
+let vkShift = false;
+
+const VK_LAYOUTS = {
+  ku: [
+    ['ئ','ا','ب','پ','ت','ج','چ','ح','خ','د','ڕ','ر','ز','ژ'],
+    ['س','ش','ع','غ','ف','ڤ','ق','ک','گ','ل','ڵ','م','ن','ه','ە'],
+    ['و','ۆ','ی','ێ','ء','أ','إ','آ','ؤ','ة','ى','ك','ي'],
+    ['{SPACE}','⌫','↵']
+  ],
+  en: [
+    ['q','w','e','r','t','y','u','i','o','p'],
+    ['a','s','d','f','g','h','j','k','l'],
+    ['{SHIFT}','z','x','c','v','b','n','m','.'],
+    ['{SPACE}','⌫','↵']
+  ],
+  sym: [
+    ['1','2','3','4','5','6','7','8','9','0'],
+    ['-','_','/',':',';','(',')','[',']'],
+    ['.',',','?','!','@','#','$','%','&','*'],
+    ['+','=','"',"'",'{SPACE}','⌫','↵']
+  ]
+};
+
+function toggleVK(){
+  const bar = $("vkBar");
+  bar.classList.toggle("vk-hidden");
+  if(!bar.classList.contains("vk-hidden")) renderVK();
+}
+
+function setVKLayout(mode){
+  vkLayout = mode;
+  $("vkModeKu").classList.toggle("active", mode==='ku');
+  $("vkModeEn").classList.toggle("active", mode==='en');
+  $("vkModeSym").classList.toggle("active", mode==='sym');
+  renderVK();
+}
+
+function renderVK(){
+  const rowsEl = $("vkRows");
+  rowsEl.innerHTML = "";
+  const rows = VK_LAYOUTS[vkLayout] || VK_LAYOUTS.ku;
+  rows.forEach((row, rIdx)=>{
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "vk-row";
+    if(vkLayout === 'en') rowDiv.style.direction = "ltr";
+    row.forEach(key=>{
+      const btn = document.createElement("button");
+      btn.type = "button";
+      if(key === "{SPACE}"){
+        btn.className = "vk-key space";
+        btn.textContent = "بۆشایی ␣";
+        btn.onmousedown = e => { e.preventDefault(); insertVKText(" "); };
+      } else if(key === "⌫"){
+        btn.className = "vk-key back";
+        btn.textContent = "⌫";
+        btn.onmousedown = e => { e.preventDefault(); backspaceVK(); };
+      } else if(key === "↵"){
+        btn.className = "vk-key enter";
+        btn.textContent = "↵";
+        btn.onmousedown = e => { e.preventDefault(); insertVKText("\n"); };
+      } else if(key === "{SHIFT}"){
+        btn.className = "vk-key wide";
+        btn.textContent = vkShift ? "⇧ (ON)" : "⇧";
+        btn.onmousedown = e => { e.preventDefault(); vkShift = !vkShift; renderVK(); };
+      } else {
+        btn.className = "vk-key";
+        const displayKey = (vkLayout === 'en' && vkShift) ? key.toUpperCase() : key;
+        btn.textContent = displayKey;
+        btn.onmousedown = e => {
+          e.preventDefault();
+          insertVKText(displayKey);
+          if(vkLayout === 'en' && vkShift){ vkShift = false; renderVK(); }
+        };
+      }
+      rowDiv.appendChild(btn);
+    });
+    rowsEl.appendChild(rowDiv);
+  });
+}
+
+document.addEventListener("focusin", e => {
+  if(e.target.matches('input:not([type="file"]):not([type="checkbox"]), textarea')){
+    vkTarget = e.target;
+  }
+});
+
+function insertVKText(txt){
+  if(!vkTarget) return;
+  const el = vkTarget;
+  const start = el.selectionStart ?? el.value.length;
+  const end = el.selectionEnd ?? el.value.length;
+  const val = el.value;
+  el.value = val.slice(0, start) + txt + val.slice(end);
+  const pos = start + txt.length;
+  try{ el.setSelectionRange(pos, pos); }catch(err){}
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function backspaceVK(){
+  if(!vkTarget) return;
+  const el = vkTarget;
+  let start = el.selectionStart ?? el.value.length;
+  let end = el.selectionEnd ?? el.value.length;
+  if(start !== end){
+    el.value = el.value.slice(0, start) + el.value.slice(end);
+  } else if(start > 0){
+    el.value = el.value.slice(0, start - 1) + el.value.slice(start);
+    start--;
+  }
+  try{ el.setSelectionRange(start, start); }catch(err){}
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+renderVK();
 loadAll();
 </script>
 </body>
