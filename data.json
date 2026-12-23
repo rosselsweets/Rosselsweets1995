@@ -1,13 +1,13 @@
 {
   "shop": {
-    "name": "Rossel Sweets DD",
-    "tag": "Est. 1995",
+    "name": "Rossel Sweets",
+    "tag": ". 1995",
     "logo": "logo.jpg",
-    "phone": "+964 750 000 0000",
-    "whatsapp": "9647500000000",
+    "phone": "+964 7509447443",
+    "whatsapp": "9647509447443",
     "bgMusic": "",
     "welcome": {
-      "ku": "تامێن ڕەسەن و حلوایاتێن لۆکس، ب دەستێن شارەزا و ب بەرهەمێن هەرە تازە ژ سالا ١٩٩٥ ڤە.",
+      "ku": "تامێن ڕەسەن ، ب دەستێن شارەزا و ب بەرهەمێن هەرە تازە ژ سالا ١٩٩٥ ڤە.",
       "en": "Authentic flavors & luxury sweets, handcrafted with the finest ingredients since 1995.",
       "ar": "نكهات أصيلة وحلويات فاخرة، محضرة بأجود المكونات الطازجة منذ عام 1995."
     }
