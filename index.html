@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>Rossel Sweets Dumiz — Menu</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -14,8 +14,9 @@
   --sh:0 8px 28px rgba(6,59,52,.12);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Cairo',sans-serif;background:var(--iv);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:110px}
+body{font-family:'Cairo','Noto Sans Arabic',Tahoma,sans-serif;background:var(--iv);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:110px}
 body[data-lang="en"]{font-family:'Cairo',sans-serif}
+body.vk-open{padding-bottom:290px}
 
 /* WELCOME */
 #welcome{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 15%,rgba(212,175,55,.25),transparent 45%),linear-gradient(165deg,#042621,#063b34 45%,#0a5248);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px 28px;text-align:center;transition:.5s}
@@ -168,8 +169,30 @@ body[data-lang="en"]{font-family:'Cairo',sans-serif}
 .ai-input-row input{flex:1;padding:10px 14px;border-radius:999px;border:1px solid #d5e5e1;font-family:inherit;font-size:16px;direction:auto}
 .ai-input-row button{padding:0 18px;border-radius:999px;border:none;background:var(--em);color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
 
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(40px);background:#042621;color:var(--gdl);padding:10px 20px;border-radius:999px;font-weight:800;font-size:.84rem;border:1px solid var(--gd);opacity:0;transition:.3s;z-index:800;pointer-events:none}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(40px);background:#042621;color:var(--gdl);padding:10px 20px;border-radius:999px;font-weight:800;font-size:.84rem;border:1px solid var(--gd);opacity:0;transition:.3s;z-index:1400;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Virtual Kurdish Keyboard */
+#vkBar{position:fixed;bottom:0;left:0;right:0;background:#063b34;color:#fff;padding:8px 6px 10px;z-index:1300;box-shadow:0 -6px 24px rgba(0,0,0,.3);border-top:2px solid #d4af37;direction:rtl;user-select:none}
+#vkBar.vk-hidden{display:none}
+.vk-head{max-width:960px;margin:0 auto 6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.vk-title{font-size:.74rem;font-weight:800;color:#f5e199}
+.vk-modes{display:flex;gap:4px}
+.vk-mode{padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit}
+.vk-mode.active{background:#f5e199;color:#063b34;border-color:#f5e199}
+.vk-rows{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
+.vk-row{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;direction:rtl}
+.vk-key{flex:1 1 auto;min-width:26px;height:38px;padding:0 4px;border-radius:8px;border:none;background:#fff;color:#063b34;font-size:.96rem;font-weight:800;font-family:'Cairo','Noto Sans Arabic',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.1s}
+.vk-key:active{transform:scale(.94);background:#f5e199}
+.vk-key.wide{flex:2 1 auto;font-size:.74rem;background:#f3ede1}
+.vk-key.space{flex:4 1 auto;font-size:.76rem;background:#f3ede1}
+.vk-key.back{flex:1.5 1 auto;background:#fdecea;color:#c0392b}
+.vk-key.enter{flex:1.5 1 auto;background:#d4af37;color:#042621}
+#vkToggleBtn{position:fixed;bottom:72px;left:14px;z-index:1350;background:#063b34;color:#f5e199;border:1.5px solid #d4af37;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.76rem;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
+@media(max-width:640px){
+  .vk-key{height:35px;font-size:.88rem;min-width:22px;padding:0 2px}
+  body.vk-open{padding-bottom:265px}
+}
 </style>
 </head>
 <body>
@@ -228,7 +251,7 @@ body[data-lang="en"]{font-family:'Cairo',sans-serif}
 
 <div class="tools">
   <div class="search-wrap">
-    <input id="searchInput" type="text" placeholder="گەڕان...">
+    <input id="searchInput" type="text" placeholder="گەڕان..." dir="auto">
     <span class="s-ic">🔍</span>
   </div>
 </div>
@@ -295,9 +318,40 @@ body[data-lang="en"]{font-family:'Cairo',sans-serif}
 <div class="dock-wrap"><nav class="dock" id="dock"></nav></div>
 <div class="toast" id="toast"></div>
 
+<!-- VIRTUAL KURDISH KEYBOARD -->
+<button id="vkToggleBtn" onclick="toggleVK()">⌨️ کیبۆردی کوردی</button>
+<div id="vkBar" class="vk-hidden">
+  <div class="vk-head">
+    <span class="vk-title">⌨️ کیبۆردا کوردی</span>
+    <div class="vk-modes">
+      <button class="vk-mode active" id="vkModeKu" onclick="setVKLayout('ku')">کوردی</button>
+      <button class="vk-mode" id="vkModeEn" onclick="setVKLayout('en')">English</button>
+      <button class="vk-mode" id="vkModeSym" onclick="setVKLayout('sym')">123#</button>
+      <button class="vk-mode" onclick="toggleVK()">✕</button>
+    </div>
+  </div>
+  <div class="vk-rows" id="vkRows"></div>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 const FALLBACK_LOGO="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#063b34"/><circle cx="150" cy="150" r="130" fill="none" stroke="#d4af37" stroke-width="6"/><text x="150" y="195" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="bold" font-size="54" fill="#fff">Rossel</text><text x="150" y="230" text-anchor="middle" font-family="Arial" font-size="14" fill="#d4af37">1995</text></svg>`);
+
+function toEnNum(v){
+  return String(v||"")
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+}
+function normKu(s){
+  return toEnNum(s||"").toLowerCase()
+    .replace(/[كک]/g,"ک")
+    .replace(/[يىی]/g,"ی")
+    .replace(/[ةە]/g,"ە")
+    .replace(/[أإآا]/g,"ا")
+    .replace(/ؤ/g,"و")
+    .replace(/[\u064B-\u0652\u0640]/g,"")
+    .trim();
+}
 
 const DEFAULT_UI={
   ku:{
@@ -457,7 +511,10 @@ function renderMenu(){
   const cats=activeCat==="all"?(data.categories||[]):(data.categories||[]).filter(c=>c.id===activeCat);
   cats.forEach(c=>{
     let prods=(data.products||[]).filter(p=>p.cat===c.id);
-    if(searchQ){const q=searchQ.toLowerCase();prods=prods.filter(p=>t(p.name).toLowerCase().includes(q)||t(p.desc).toLowerCase().includes(q));}
+    if(searchQ){
+      const q=normKu(searchQ);
+      prods=prods.filter(p=>normKu(t(p.name)).includes(q)||normKu(t(p.desc)).includes(q));
+    }
     if(!prods.length&&activeCat==="all"&&!searchQ)return;
     const sec=document.createElement("section");
     sec.className="sec";
@@ -591,7 +648,7 @@ function chgQty(id,d){
 }
 function delItem(id){cart=cart.filter(c=>c.id!==id);updateCartUI();renderCart();}
 function sendOrder(){
-  const name=$("uName").value.trim(),phone=$("uPhone").value.trim(),loc=$("uLoc").value.trim();
+  const name=$("uName").value.trim(),phone=toEnNum($("uPhone").value.trim()),loc=$("uLoc").value.trim();
   if(!cart.length)return toast("⚠️ "+L("emptyCart"));
   if(!name||!phone||!loc)return toast("⚠️ "+L("req"));
   let msg=`*${L("orderMsg")} — ${data.shop.name}*\n\n📦 *${L("items")}:*\n`;
@@ -626,7 +683,7 @@ function sendAI(){
   const inp=$("aiInput");const txt=inp.value.trim();if(!txt)return;
   addAIMsg("user",txt);inp.value="";
   setTimeout(()=>{
-    const low=txt.toLowerCase();
+    const low=normKu(txt);
     if(low.includes("گازند")||low.includes("شکای")||low.includes("complaint")||low.includes("support")||low.includes("سوپۆرت")){
       addAIMsg("bot","✅ گازندەیا تە هاتە تۆمارکرن! کلیک ل سەر دوگمەیا خوارێ بکە:");
       const wp=(data.shop.whatsapp||"").replace(/[^0-9]/g,"");
@@ -652,6 +709,132 @@ document.querySelectorAll(".lang-box button").forEach(b=>b.classList.toggle("act
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="en"?"ltr":"rtl";
 
+/* =========================================================
+   VIRTUAL KURDISH KEYBOARD LOGIC
+   ========================================================= */
+let vkTarget = null;
+let vkLayout = 'ku';
+let vkShift = false;
+
+const VK_LAYOUTS = {
+  ku: [
+    ['ئ','ا','ب','پ','ت','ج','چ','ح','خ','د','ڕ','ر','ز','ژ'],
+    ['س','ش','ع','غ','ف','ڤ','ق','ک','گ','ل','ڵ','م','ن','ه','ە'],
+    ['و','ۆ','ی','ێ','ء','أ','إ','آ','ؤ','ة','ى','ك','ي'],
+    ['{SPACE}','⌫','↵']
+  ],
+  en: [
+    ['q','w','e','r','t','y','u','i','o','p'],
+    ['a','s','d','f','g','h','j','k','l'],
+    ['{SHIFT}','z','x','c','v','b','n','m','.'],
+    ['{SPACE}','⌫','↵']
+  ],
+  sym: [
+    ['1','2','3','4','5','6','7','8','9','0'],
+    ['-','_','/',':',';','(',')','[',']'],
+    ['.',',','?','!','@','#','$','%','&','*'],
+    ['+','=','"',"'",'{SPACE}','⌫','↵']
+  ]
+};
+
+function toggleVK(){
+  const bar = $("vkBar");
+  bar.classList.toggle("vk-hidden");
+  const isOpen = !bar.classList.contains("vk-hidden");
+  document.body.classList.toggle("vk-open", isOpen);
+  if(isOpen) renderVK();
+}
+
+function setVKLayout(mode){
+  vkLayout = mode;
+  $("vkModeKu").classList.toggle("active", mode==='ku');
+  $("vkModeEn").classList.toggle("active", mode==='en');
+  $("vkModeSym").classList.toggle("active", mode==='sym');
+  renderVK();
+}
+
+function bindVKKey(btn, fn){
+  const handler = e => { e.preventDefault(); fn(); };
+  btn.addEventListener('mousedown', handler);
+  btn.addEventListener('touchstart', handler, {passive:false});
+}
+
+function renderVK(){
+  const rowsEl = $("vkRows");
+  rowsEl.innerHTML = "";
+  const rows = VK_LAYOUTS[vkLayout] || VK_LAYOUTS.ku;
+  rows.forEach((row)=>{
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "vk-row";
+    if(vkLayout === 'en') rowDiv.style.direction = "ltr";
+    row.forEach(key=>{
+      const btn = document.createElement("button");
+      btn.type = "button";
+      if(key === "{SPACE}"){
+        btn.className = "vk-key space";
+        btn.textContent = "بۆشایی ␣";
+        bindVKKey(btn, ()=>insertVKText(" "));
+      } else if(key === "⌫"){
+        btn.className = "vk-key back";
+        btn.textContent = "⌫";
+        bindVKKey(btn, backspaceVK);
+      } else if(key === "↵"){
+        btn.className = "vk-key enter";
+        btn.textContent = "↵";
+        bindVKKey(btn, ()=>insertVKText("\n"));
+      } else if(key === "{SHIFT}"){
+        btn.className = "vk-key wide";
+        btn.textContent = vkShift ? "⇧ (ON)" : "⇧";
+        bindVKKey(btn, ()=>{ vkShift = !vkShift; renderVK(); });
+      } else {
+        btn.className = "vk-key";
+        const displayKey = (vkLayout === 'en' && vkShift) ? key.toUpperCase() : key;
+        btn.textContent = displayKey;
+        bindVKKey(btn, ()=>{
+          insertVKText(displayKey);
+          if(vkLayout === 'en' && vkShift){ vkShift = false; renderVK(); }
+        });
+      }
+      rowDiv.appendChild(btn);
+    });
+    rowsEl.appendChild(rowDiv);
+  });
+}
+
+document.addEventListener("focusin", e => {
+  if(e.target.matches('input:not([type="file"]):not([type="checkbox"]), textarea')){
+    vkTarget = e.target;
+  }
+});
+
+function insertVKText(txt){
+  if(!vkTarget) return;
+  const el = vkTarget;
+  const start = el.selectionStart ?? el.value.length;
+  const end = el.selectionEnd ?? el.value.length;
+  const val = el.value;
+  el.value = val.slice(0, start) + txt + val.slice(end);
+  const pos = start + txt.length;
+  try{ el.setSelectionRange(pos, pos); }catch(err){}
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function backspaceVK(){
+  if(!vkTarget) return;
+  const el = vkTarget;
+  let start = el.selectionStart ?? el.value.length;
+  let end = el.selectionEnd ?? el.value.length;
+  if(start !== end){
+    el.value = el.value.slice(0, start) + el.value.slice(end);
+  } else if(start > 0){
+    el.value = el.value.slice(0, start - 1) + el.value.slice(start);
+    start--;
+  }
+  try{ el.setSelectionRange(start, start); }catch(err){}
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+renderVK();
 applyShop();applyLangUI();renderAll();
 
 (async function tryLoad(){
