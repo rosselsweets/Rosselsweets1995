@@ -2,420 +2,234 @@
 <html lang="ku" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Rossel Sweets Dumiz — Menu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin — Rossel Sweets Dumiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --em:#063b34;--em2:#0a5248;--em3:#0f6b5e;
-  --gd:#d4af37;--gdl:#f5e199;--iv:#faf6ee;--cr:#f3ede1;
-  --ink:#132a26;--mut:#687d78;--ln:rgba(10,82,72,.1);
-  --sh:0 8px 28px rgba(6,59,52,.12);
-  --fku:'Scheherazade New','Noto Naskh Arabic',Tahoma,serif;
-  --fen:'Cormorant Garamond','Scheherazade New',serif;
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--fku);font-size:1.04rem;background:var(--iv);color:var(--ink);line-height:1.85;overflow-x:hidden;padding-bottom:110px}
-body.vk-open{padding-bottom:280px}
-
-/* WELCOME */
-#welcome{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 15%,rgba(212,175,55,.25),transparent 45%),linear-gradient(165deg,#042621,#063b34 45%,#0a5248);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px 28px;text-align:center;transition:.5s}
-#welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
-.w-top{display:flex;flex-direction:column;align-items:center;max-width:420px}
-.w-ring{width:140px;height:140px;border-radius:50%;padding:4px;background:conic-gradient(from 180deg,var(--gd),#fff8dc,#9c7a1c,var(--gd));box-shadow:0 0 60px rgba(212,175,55,.4);animation:fl 4s ease-in-out infinite}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.w-ring-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid #063b34;background:#063b34}
-.w-ring img{width:100%;height:100%;object-fit:cover;display:block}
-.w-est{margin-top:16px;padding:5px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(212,175,55,.15);color:var(--gdl);font-size:.74rem;font-weight:800;letter-spacing:2px;font-family:var(--fen)}
-.w-title{margin-top:12px;font-family:var(--fen);font-size:2.2rem;font-weight:700;color:#fff}
-.w-desc{margin-top:10px;font-size:1.05rem;color:#d2ede7;line-height:2}
-.w-langs{display:inline-flex;gap:4px;margin-top:16px;padding:4px;background:rgba(0,0,0,.3);border-radius:999px;border:1px solid rgba(212,175,55,.35)}
-.w-langs button{border:none;background:transparent;color:#cdeae4;padding:6px 14px;border-radius:999px;font-family:inherit;font-size:.85rem;font-weight:800;cursor:pointer}
-.w-langs button.active{background:linear-gradient(135deg,var(--gdl),var(--gd));color:#042621}
-.w-enter{margin-top:20px;padding:12px 40px;border-radius:999px;border:none;background:linear-gradient(135deg,#f7e6a6,var(--gd));color:#042621;font-family:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 12px 30px rgba(212,175,55,.4)}
-.w-bottom{width:100%;max-width:380px;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:12px}
-.w-phone{color:var(--gdl);font-weight:800;text-decoration:none;font-size:.96rem;direction:ltr}
-
-/* TOP BAR */
-.top-bar{position:sticky;top:0;z-index:200;padding:10px 14px;background:rgba(4,38,33,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,175,55,.25)}
-.top-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
-.brand-av{width:40px;height:40px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--gdl),var(--gd));flex-shrink:0}
-.brand-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#063b34}
-.brand-name{font-family:var(--fen);font-size:1.15rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-sub{font-size:.62rem;color:var(--gdl);letter-spacing:1.5px;font-weight:700;display:block;font-family:var(--fen)}
-.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.lang-box{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.35);border-radius:999px;padding:2px}
-.lang-box button{border:none;background:transparent;color:#d2ede7;padding:4px 8px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.72rem;font-weight:800}
-.lang-box button.active{background:var(--gd);color:#042621}
-.ico-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.08);color:var(--gdl);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;position:relative}
-.badge-c{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;background:var(--gd);color:#042621;border-radius:10px;font-size:.64rem;font-weight:900;display:flex;align-items:center;justify-content:center}
-
-/* HERO */
-.hero-wrap{max-width:1040px;margin:14px auto 0;padding:0 14px}
-.hero-card{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;background:linear-gradient(135deg,#063b34,#0a5248,#0f6b5e);color:#fff;border:1px solid rgba(212,175,55,.35);box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:14px}
-.hero-txt{position:relative;z-index:2}
-.hero-kick{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.4);color:var(--gdl);font-size:.68rem;font-weight:800;letter-spacing:1px;margin-bottom:6px;font-family:var(--fen)}
-.hero-txt h2{font-family:var(--fku);font-size:1.5rem;font-weight:700;color:var(--gdl);margin-bottom:4px}
-.hero-txt p{font-size:.92rem;color:#d4f0ea;line-height:1.8}
-.hero-pill{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:#b7e4dc;font-weight:700}
-.hero-pill span{width:7px;height:7px;border-radius:50%;background:#34d399}
-.hero-em{width:72px;height:72px;border-radius:50%;border:2px solid var(--gd);padding:3px;flex-shrink:0;background:rgba(4,38,33,.6)}
-.hero-em img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-
-/* TOOLS */
-.tools{max-width:1040px;margin:12px auto 0;padding:0 14px}
-.search-wrap{position:relative}
-.search-wrap input{width:100%;padding:10px 42px 10px 16px;border-radius:16px;border:1.5px solid var(--ln);background:#fff;font-family:inherit;font-size:16px;color:var(--ink);box-shadow:0 4px 14px rgba(6,59,52,.06)}
-.search-wrap input:focus{outline:none;border-color:var(--em3)}
-.search-wrap .s-ic{position:absolute;right:15px;top:50%;transform:translateY(-50%);opacity:.5}
-.cat-strip{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 6px;max-width:1040px;margin:0 auto;scrollbar-width:none}
-.cat-strip::-webkit-scrollbar{display:none}
-.cat-chip{flex-shrink:0;padding:6px 16px;border-radius:14px;background:#fff;border:1px solid var(--ln);color:var(--em);font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.04)}
-.cat-chip.active{background:linear-gradient(135deg,var(--em),var(--em3));color:#fff;border-color:transparent}
-
-/* MENU */
-.menu{max-width:1040px;margin:0 auto;padding:6px 14px 30px}
-.sec{background:#fff;border-radius:24px;padding:16px;margin-bottom:20px;border:1px solid var(--ln);box-shadow:0 4px 16px rgba(6,59,52,.05)}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
-.sec-title-wrap{display:flex;align-items:center;gap:10px}
-.sec-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#063b34,#0f6b5e);color:var(--gdl);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
-.sec-title{font-family:var(--fku);font-size:1.45rem;color:var(--em);font-weight:700}
-.sec-sub{font-size:.82rem;color:var(--mut)}
-.sec-badge{padding:3px 10px;border-radius:999px;background:var(--cr);color:var(--em2);font-size:.78rem;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{background:var(--iv);border-radius:18px;overflow:hidden;border:1px solid var(--ln);cursor:pointer;display:flex;flex-direction:column;position:relative}
-.card-tag{position:absolute;top:8px;inset-inline-start:8px;z-index:3;background:linear-gradient(135deg,var(--gdl),var(--gd));color:#042621;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:800}
-.card-music{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:24px;height:24px;border-radius:50%;background:rgba(4,38,33,.75);color:var(--gdl);display:flex;align-items:center;justify-content:center;font-size:.7rem}
-.card-media{position:relative;height:128px;overflow:hidden;background:linear-gradient(135deg,#ebe1cc,#d5ebe6);display:flex;align-items:center;justify-content:center;font-size:3rem}
-.card-media img{width:100%;height:100%;object-fit:cover;display:block}
-.card-info{padding:10px;display:flex;flex-direction:column;flex:1}
-.card-info h3{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:2px}
-.card-info p{font-size:.84rem;color:var(--mut);flex:1;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.7}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px dashed var(--ln)}
-.price{font-weight:800;color:var(--em);font-size:.98rem}
-.price small{font-size:.68rem;color:var(--mut);font-weight:700;display:block}
-.add-circle{width:30px;height:30px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--em),var(--em3));color:#fff;font-size:1.1rem;font-weight:900;cursor:pointer}
-
-/* MODAL */
-.modal{position:fixed;inset:0;z-index:500;background:rgba(4,24,21,.78);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.25s}
-.modal.show{opacity:1;visibility:visible}
-.modal-card{width:100%;max-width:500px;max-height:90vh;background:var(--iv);border-radius:26px 26px 0 0;overflow:hidden;border-top:3px solid var(--gd);display:flex;flex-direction:column;transform:translateY(100%);transition:.3s}
-.modal.show .modal-card{transform:translateY(0)}
-.modal-cover{position:relative;height:210px;background:#0a5248;display:flex;align-items:center;justify-content:center;font-size:5rem}
-.modal-cover img{width:100%;height:100%;object-fit:cover}
-.modal-close{position:absolute;top:12px;inset-inline-end:12px;z-index:4;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(4,38,33,.7);color:#fff;cursor:pointer}
-.modal-body{padding:18px;overflow-y:auto}
-.modal-cat{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(10,82,72,.1);color:var(--em2);font-size:.8rem;font-weight:800;margin-bottom:6px}
-.modal-body h2{font-family:var(--fku);font-size:1.6rem;color:var(--em);margin-bottom:6px;font-weight:700}
-.modal-body p{color:var(--mut);font-size:1rem;margin-bottom:14px}
-.modal-price{font-size:1.4rem;font-weight:800;color:var(--em);margin-bottom:14px}
-.modal-price small{font-size:.8rem;color:var(--mut)}
-.modal-controls{display:flex;align-items:center;gap:8px}
-.stepper{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:6px 10px}
-.stepper button{width:28px;height:28px;border-radius:8px;border:none;background:var(--em);color:#fff;font-weight:900;cursor:pointer}
-.stepper span{font-weight:800;min-width:18px;text-align:center}
-.btn-add-main{flex:1;padding:10px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--em),var(--em3));color:#fff;font-family:inherit;font-weight:800;font-size:1.02rem;cursor:pointer}
-.btn-music{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--gd);background:#fff;color:var(--em);font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center}
-
-/* CART */
-.overlay{position:fixed;inset:0;background:rgba(4,24,21,.6);z-index:400;opacity:0;visibility:hidden;transition:.3s}
-.overlay.show{opacity:1;visibility:visible}
-.cart-sheet{position:fixed;bottom:0;left:0;right:0;z-index:450;max-width:520px;margin:0 auto;max-height:88vh;background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(105%);transition:.35s}
-.cart-sheet.open{transform:translateY(0)}
-.cart-head{padding:16px 18px;background:linear-gradient(135deg,#042621,#0a5248);color:#fff;display:flex;align-items:center;justify-content:space-between}
-.cart-head h3{font-family:var(--fku);font-size:1.3rem;color:var(--gdl)}
-.cart-close{width:32px;height:32px;border-radius:50%;border:1px solid rgba(212,175,55,.45);background:transparent;color:var(--gdl);cursor:pointer}
-.cart-list{flex:1;overflow-y:auto;padding:14px 18px}
-.cart-empty{text-align:center;padding:40px 12px;color:var(--mut)}
-.cart-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:center}
-.cart-row-img{width:54px;height:54px;border-radius:12px;overflow:hidden;background:#e9f3f0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
-.cart-row-img img{width:100%;height:100%;object-fit:cover}
-.cart-row-info{flex:1;min-width:0}
-.cart-row-info h4{font-size:1rem;font-weight:700}
-.cart-row-info .cp{font-size:.86rem;color:var(--em3);font-weight:800}
-.qty-line{display:flex;align-items:center;gap:7px;margin-top:5px}
-.qty-line button{width:24px;height:24px;border-radius:8px;border:1px solid var(--ln);background:var(--iv);color:var(--em);font-weight:900;cursor:pointer}
-.qty-del{border:none!important;background:transparent!important;color:#dc2626!important;margin-inline-start:auto}
-.cart-foot{padding:14px 18px 20px;border-top:1px solid var(--ln);background:var(--iv)}
-.cart-total{display:flex;justify-content:space-between;font-weight:800;color:var(--em);font-size:1.12rem;margin-bottom:10px}
-.checkout{display:flex;flex-direction:column;gap:8px}
-.checkout input{padding:9px 13px;border-radius:12px;border:1px solid #d8e5e1;background:#fff;font-family:inherit;font-size:16px;color:var(--ink);direction:auto}
-.btn-wa{padding:12px;border-radius:14px;border:none;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-family:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-
-/* DOCK */
-.dock-wrap{position:fixed;bottom:12px;left:12px;right:12px;z-index:300;display:flex;justify-content:center;pointer-events:none}
-.dock{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(4,38,33,.94);backdrop-filter:blur(16px);border:1px solid rgba(212,175,55,.4);max-width:100%;overflow-x:auto;scrollbar-width:none}
-.dock::-webkit-scrollbar{display:none}
-.dock-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:none;color:#cdeae4;text-decoration:none;font-family:inherit;font-size:.62rem;font-weight:700;padding:4px 7px;cursor:pointer;flex-shrink:0}
-.dock-btn .di{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:1rem}
-.dock-btn.ai .di{background:linear-gradient(135deg,var(--gdl),var(--gd));color:#042621}
-.dock-btn.cart .di{background:var(--em3);color:#fff;border:1px solid var(--gd)}
-
-/* AI */
-.ai-modal{position:fixed;inset:0;z-index:600;background:rgba(4,24,21,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.3s}
-.ai-modal.show{opacity:1;visibility:visible}
-.ai-box{width:100%;max-width:520px;height:76vh;background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;border-top:3px solid var(--gd)}
-.ai-head{padding:14px 18px;background:linear-gradient(135deg,#042621,#0a5248);color:#fff;display:flex;align-items:center;justify-content:space-between}
-.ai-head h3{font-family:var(--fku);font-size:1.25rem;color:var(--gdl)}
-.ai-head button{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
-.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--iv)}
-.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:.98rem;line-height:1.7}
-.msg.bot{background:#fff;color:var(--ink);align-self:flex-start;border:1px solid var(--ln)}
-.msg.user{background:var(--em);color:#fff;align-self:flex-end}
-.ai-input-row{padding:10px;display:flex;gap:8px;border-top:1px solid var(--ln);background:#fff}
-.ai-input-row input{flex:1;padding:8px 14px;border-radius:999px;border:1px solid #d5e5e1;font-family:inherit;font-size:16px;direction:auto}
-.ai-input-row button{padding:0 18px;border-radius:999px;border:none;background:var(--em);color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
-
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(40px);background:#042621;color:var(--gdl);padding:10px 20px;border-radius:999px;font-weight:800;font-size:.92rem;border:1px solid var(--gd);opacity:0;transition:.3s;z-index:1400;pointer-events:none}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Scheherazade New','Noto Naskh Arabic',Tahoma,serif;font-size:1.05rem;background:#faf6ee;color:#132a26;padding:16px;line-height:1.9}
+.wrap{max-width:960px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:18px;border:1px solid rgba(10,82,72,.1);box-shadow:0 6px 24px rgba(6,59,52,.07)}
+h1{font-family:'Scheherazade New',serif;color:#063b34;font-size:2rem;margin-bottom:6px}
+h2{font-family:'Scheherazade New',serif;color:#063b34;font-size:1.55rem;margin-bottom:14px;border-bottom:2px solid #f3ede1;padding-bottom:8px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:.88rem;color:#687d78;font-weight:700;margin:8px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid #d8e5e1;border-radius:11px;font-family:'Scheherazade New','Noto Naskh Arabic',Tahoma,serif;font-size:1rem;background:#fbfdfc;color:#132a26;margin-bottom:6px;line-height:1.6}
+input.ltr,textarea.ltr{direction:ltr;text-align:left}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#0f6b5e}
+button{padding:10px 18px;border:none;border-radius:11px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.95rem;transition:.2s}
+.btn{background:linear-gradient(135deg,#063b34,#0f6b5e);color:#fff}
+.btn-gold{background:linear-gradient(135deg,#f5e199,#d4af37);color:#042621}
+.btn-red{background:#fdecea;color:#c0392b;border:1px solid #f5c6cb;padding:6px 12px;font-size:.85rem}
+.btn-sm{background:#f3ede1;color:#063b34;padding:6px 12px;font-size:.85rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #d8e5e1;color:#063b34;font-weight:700;font-size:.9rem;cursor:pointer;flex-shrink:0;font-family:inherit}
+.tab.active{background:#063b34;color:#f5e199;border-color:#063b34}
+.panel{display:none}
+.panel.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:10px}
+th,td{padding:9px 6px;border-bottom:1px solid #eee;text-align:right}
+th{color:#687d78;font-size:.82rem}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#eee;display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem}
+.hidden{display:none!important}
+.pin-box{max-width:360px;margin:70px auto;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#063b34;color:#f5e199;padding:11px 22px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid #d4af37;opacity:0;transition:.3s;z-index:999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* Virtual Kurdish Keyboard */
-#vkBar{position:fixed;bottom:0;left:0;right:0;background:#063b34;color:#fff;padding:8px 6px 10px;z-index:1300;box-shadow:0 -6px 24px rgba(0,0,0,.35);border-top:2px solid #d4af37;direction:rtl;user-select:none}
-#vkBar.vk-hidden{display:none}
-.vk-head{max-width:960px;margin:0 auto 6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.vk-title{font-size:.82rem;font-weight:800;color:#f5e199;font-family:var(--fku)}
-.vk-modes{display:flex;gap:4px}
-.vk-mode{padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;font-family:var(--fku)}
-.vk-mode.active{background:#f5e199;color:#063b34;border-color:#f5e199}
-.vk-rows{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
-.vk-row{display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;direction:rtl}
-.vk-key{flex:1 1 auto;min-width:25px;height:38px;padding:0 3px;border-radius:8px;border:none;background:#fff;color:#063b34;font-size:1.05rem;font-weight:700;font-family:var(--fku);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.vk-key:active{transform:scale(.94);background:#f5e199}
-.vk-key.wide{flex:2 1 auto;font-size:.78rem;background:#f3ede1}
-.vk-key.space{flex:4 1 auto;font-size:.8rem;background:#f3ede1}
-.vk-key.back{flex:1.5 1 auto;background:#fdecea;color:#c0392b}
-.vk-key.enter{flex:1.5 1 auto;background:#d4af37;color:#042621}
-#vkToggleBtn{position:fixed;bottom:72px;left:14px;z-index:1350;background:#063b34;color:#f5e199;border:1.5px solid #d4af37;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-family:var(--fku)}
-@media(max-width:640px){
-  .vk-key{height:35px;font-size:.95rem;min-width:21px;padding:0 2px}
-  body.vk-open{padding-bottom:260px}
-}
+.badge-ok{display:inline-block;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-size:.82rem;font-weight:700}
+.badge-warn{display:inline-block;padding:3px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.82rem;font-weight:700}
+@media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div id="welcome">
-  <div class="w-top">
-    <div class="w-ring"><div class="w-ring-inner"><img id="wLogo" src="logo.jpg" alt="Logo"></div></div>
-    <div class="w-est" id="wEst">EST. 1995 • DUMIZ</div>
-    <h1 class="w-title" id="wTitle">Rossel Sweets Dumiz</h1>
-    <p class="w-desc" id="wDesc"></p>
-    <div class="w-langs">
-      <button id="wl-ku" class="active" onclick="welcomeLang('ku')">کوردی</button>
-      <button id="wl-en" onclick="welcomeLang('en')">English</button>
-      <button id="wl-ar" onclick="welcomeLang('ar')">العربية</button>
-    </div>
-    <button class="w-enter" id="wEnter" onclick="enterMenu()">چوونە ژوورێ مینیوی ↓</button>
-  </div>
-  <div class="w-bottom">
-    <span style="font-size:.82rem;color:#a9dad1" id="wCallTxt">پەیوەندی راستەوخۆ</span>
-    <a id="wPhone" class="w-phone" href="tel:+9647500000000">+964 750 000 0000</a>
-  </div>
+<!-- PIN LOCK -->
+<div id="pinBox" class="card pin-box">
+  <h1>🔐 پەنەلا دەستکاریکردنێ</h1>
+  <p style="color:#687d78;font-size:.92rem;margin-bottom:12px">کۆدێ PIN بنڤیسە (1995)</p>
+  <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:1.4rem;direction:ltr">
+  <button class="btn" style="width:100%;margin-top:8px" onclick="checkPin()">چوونە ژوورێ</button>
+  <a href="index.html" style="display:inline-block;margin-top:14px;color:#0f6b5e;font-weight:700;font-size:.92rem">← گەڕانەڤە بۆ مینیوی</a>
 </div>
 
-<header class="top-bar">
-  <div class="top-inner">
-    <a href="#" class="brand">
-      <div class="brand-av"><img id="hLogo" src="logo.jpg" alt="Logo"></div>
-      <div>
-        <span class="brand-name" id="hName">Rossel Sweets Dumiz</span>
-        <span class="brand-sub" id="hSub">LUXURY PATISSERIE • 1995</span>
+<!-- ADMIN -->
+<div id="adminPanel" class="hidden">
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <h1>⚙️ Admin — Rossel Sweets</h1>
+      <span id="saveStatus" class="badge-warn">دەستکاری نەکری</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="index.html" target="_blank" class="btn-gold" style="padding:10px 16px;border-radius:11px;text-decoration:none;font-weight:700;font-size:.9rem">👁️ مینیو ببینە</a>
+      <button class="btn-gold" onclick="downloadJSON()">💾 دابەزاندنا data.json</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('shop',this)">🏪 دوکان</button>
+    <button class="tab" onclick="showTab('cats',this)">📂 کاتیگۆری</button>
+    <button class="tab" onclick="showTab('prods',this)">🍰 بەرهەم</button>
+    <button class="tab" onclick="showTab('socials',this)">📱 سۆشیال</button>
+    <button class="tab" onclick="showTab('publish',this)">🚀 بڵاوکرن (GitHub)</button>
+  </div>
+
+  <!-- SHOP -->
+  <div id="tab-shop" class="panel active">
+    <div class="card">
+      <h2>🏪 زانیاریێن دوکانێ</h2>
+      <div class="row">
+        <div><label>ناڤێ دوکانێ</label><input id="sName"></div>
+        <div><label>Tag (وەک Est. 1995)</label><input id="sTag" class="ltr"></div>
       </div>
-    </a>
-    <div class="top-actions">
-      <div class="lang-box">
-        <button data-lang="ku" onclick="setLang('ku')">KU</button>
-        <button data-lang="en" onclick="setLang('en')">EN</button>
-        <button data-lang="ar" onclick="setLang('ar')">AR</button>
+      <div class="row">
+        <div><label>📞 ژمارا مۆبایلی</label><input id="sPhone" class="ltr" placeholder="+964 750 000 0000"></div>
+        <div><label>💬 واتساپ (بێ +)</label><input id="sWa" class="ltr" placeholder="9647500000000"></div>
       </div>
-      <button class="ico-btn" onclick="toggleBgMusic()">🎵</button>
-      <button class="ico-btn" onclick="openCart()">🛒<span class="badge-c" id="cartBadge">0</span></button>
-    </div>
-  </div>
-</header>
-
-<div class="hero-wrap">
-  <div class="hero-card">
-    <div class="hero-txt">
-      <span class="hero-kick" id="heroKicker">ROSSEL SWEETS 1995</span>
-      <h2 id="heroTitle"></h2>
-      <p id="heroSub"></p>
-      <div class="hero-pill"><span></span> <span id="heroStatus"></span></div>
-    </div>
-    <div class="hero-em"><img id="heroLogo" src="logo.jpg" alt="Logo"></div>
-  </div>
-</div>
-
-<div class="tools">
-  <div class="search-wrap">
-    <input id="searchInput" type="text" placeholder="گەڕان..." dir="auto">
-    <span class="s-ic">🔍</span>
-  </div>
-</div>
-<div class="cat-strip" id="catStrip"></div>
-<main class="menu" id="menu"></main>
-
-<div class="modal" id="prodModal" onclick="if(event.target===this)closeProd()">
-  <div class="modal-card">
-    <div class="modal-cover" id="mCover"></div>
-    <button class="modal-close" onclick="closeProd()">✕</button>
-    <div class="modal-body">
-      <span class="modal-cat" id="mCat"></span>
-      <h2 id="mName"></h2>
-      <p id="mDesc"></p>
-      <div class="modal-price" id="mPrice"></div>
-      <div class="modal-controls">
-        <div class="stepper">
-          <button onclick="modalQty(-1)">−</button>
-          <span id="mQty">1</span>
-          <button onclick="modalQty(1)">+</button>
-        </div>
-        <button class="btn-add-main" id="mAddBtn" onclick="addFromModal()">🛒 زێدەکرن</button>
-        <button class="btn-music" id="mMusicBtn" onclick="toggleItemMusic()">🎵</button>
+      <div class="row">
+        <div><label>لینکا لوگۆیێ (یان logo.jpg)</label><input id="sLogo" class="ltr"></div>
+        <div><label>🎵 لینکا موزیکا گشتی (MP3)</label><input id="sMusic" class="ltr" placeholder="https://..."></div>
       </div>
+      <div class="row3">
+        <div><label>بەخێرهاتن (کوردی)</label><textarea id="wKu"></textarea></div>
+        <div><label>Welcome (English)</label><textarea id="wEn" class="ltr"></textarea></div>
+        <div><label>ترحيب (العربية)</label><textarea id="wAr"></textarea></div>
+      </div>
+      <button class="btn" onclick="saveShop()">💾 پاشەکەفتکرن</button>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div id="tab-cats" class="panel">
+    <div class="card">
+      <h2>➕ زێدەکرنا کاتیگۆرییا نوی</h2>
+      <div class="row3">
+        <div><label>ID (ئینگلیزی کورت)</label><input id="cId" class="ltr" placeholder="juice"></div>
+        <div><label>ئیمۆجی</label><input id="cEmoji" placeholder="🧃"></div>
+        <div><label>ناڤ (کوردی)</label><input id="cKu" placeholder="شەربەت"></div>
+      </div>
+      <div class="row3">
+        <div><label>Name (EN)</label><input id="cEn" class="ltr"></div>
+        <div><label>الاسم (AR)</label><input id="cAr"></div>
+        <div><label>وەسف (کوردی)</label><input id="cSub" placeholder="سارد و تازە"></div>
+      </div>
+      <button class="btn" onclick="addCat()">➕ زێدەکرن</button>
+      <table>
+        <thead><tr><th>ئیمۆجی</th><th>ناڤ (KU/EN/AR)</th><th>کردار</th></tr></thead>
+        <tbody id="catTb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="tab-prods" class="panel">
+    <div class="card">
+      <h2>➕ زێدەکرنا بەرهەمێ نوی</h2>
+      <div class="row">
+        <div><label>کاتیگۆری</label><select id="pCat"></select></div>
+        <div><label>نرخ (دینار) *</label><input id="pPrice" type="text" inputmode="decimal" class="ltr"></div>
+      </div>
+      <div class="row3">
+        <div><label>Badge (Popular/Royal...)</label><input id="pBadge" class="ltr"></div>
+        <div><label>ئیمۆجی (ئەگەر وێنە نەبیت)</label><input id="pEmoji" placeholder="🍰"></div>
+        <div><label>🎵 موزیکێ ئایتمی (MP3)</label><input id="pMusic" class="ltr" placeholder="https://..."></div>
+      </div>
+      <label>🖼️ لینکا وێنەی (URL) — یان ل خوارێ وێنە هەلبژێرە</label>
+      <input id="pImg" class="ltr" placeholder="https://...">
+      <input type="file" accept="image/*" onchange="uploadImg(event)" style="padding:8px;background:#fff">
+      <div class="row3">
+        <div><label>ناڤ (کوردی) *</label><input id="pKu"></div>
+        <div><label>Name (EN)</label><input id="pEn" class="ltr"></div>
+        <div><label>الاسم (AR)</label><input id="pAr"></div>
+      </div>
+      <div class="row3">
+        <div><label>وەسف (کوردی)</label><textarea id="dKu"></textarea></div>
+        <div><label>Desc (EN)</label><textarea id="dEn" class="ltr"></textarea></div>
+        <div><label>الوصف (AR)</label><textarea id="dAr"></textarea></div>
+      </div>
+      <button class="btn" onclick="addProd()">➕ زێدەکرنا بەرهەمی</button>
+      <table>
+        <thead><tr><th>وێنە</th><th>ناڤ</th><th>کاتیگۆری</th><th>نرخ</th><th>کردار</th></tr></thead>
+        <tbody id="prodTb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SOCIALS -->
+  <div id="tab-socials" class="panel">
+    <div class="card">
+      <h2>📱 ئایکۆنێن خوارێ</h2>
+      <div class="row3">
+        <div><label>ID</label><input id="soId" class="ltr" placeholder="insta"></div>
+        <div><label>ناڤ</label><input id="soName" placeholder="Instagram"></div>
+        <div><label>ئیمۆجی</label><input id="soIcon" placeholder="📷"></div>
+      </div>
+      <label>لینک (URL)</label>
+      <input id="soUrl" class="ltr" placeholder="https://...">
+      <button class="btn" onclick="addSocial()">➕ زێدەکرن</button>
+      <table>
+        <thead><tr><th>ئیمۆجی</th><th>ناڤ</th><th>لینک</th><th>کردار</th></tr></thead>
+        <tbody id="soTb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PUBLISH TO GITHUB -->
+  <div id="tab-publish" class="panel">
+    <div class="card">
+      <h2>🚀 بڵاوکرنا گوهۆڕینان ل GitHub</h2>
+      <p style="font-size:.94rem;color:#687d78;margin-bottom:12px">بۆ کو گوهۆڕین ب خۆ بچنە سەر ماڵپەڕێ تە (Live):</p>
+      <div class="row">
+        <div><label>GitHub Username</label><input id="ghOwner" class="ltr" placeholder="rosselsweets"></div>
+        <div><label>Repository Name</label><input id="ghRepo" class="ltr" placeholder="Rosselsweets1995"></div>
+      </div>
+      <label>GitHub Token (PAT) — بۆ پاشەکەفتکرنا ئۆتۆماتیک</label>
+      <input id="ghToken" type="password" class="ltr" placeholder="github_pat_...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn-gold" onclick="publishToGitHub()">🚀 پاشەکەفت و بڵاوکرن (Live)</button>
+        <button class="btn" onclick="saveGHSettings()">💾 پاراستنا زانیارییان</button>
+      </div>
+      <hr style="margin:18px 0;border:none;border-top:1px solid #eee">
+      <h2>📥 Import / Reset</h2>
+      <input type="file" accept=".json" onchange="importJSON(event)" style="padding:8px;background:#fff">
+      <button class="btn-red" style="margin-top:10px" onclick="resetData()">🔄 گەڕاندن بۆ بنەڕەت</button>
     </div>
   </div>
 </div>
-
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-<aside class="cart-sheet" id="cartSheet">
-  <div class="cart-head">
-    <h3>🛒 <span id="cTitle">سەبەتە</span></h3>
-    <button class="cart-close" onclick="closeCart()">✕</button>
-  </div>
-  <div class="cart-list" id="cList"></div>
-  <div class="cart-foot">
-    <div class="cart-total">
-      <span id="cTotalLbl">کۆی گشتی</span>
-      <span><span id="cTotalVal">0</span> <small id="cCur">دینار</small></span>
-    </div>
-    <div class="checkout">
-      <input id="uName" dir="auto" placeholder="ناو *">
-      <input id="uPhone" type="tel" dir="ltr" placeholder="ژمارە *">
-      <input id="uLoc" dir="auto" placeholder="ناڤنیشان *">
-      <button class="btn-wa" onclick="sendOrder()">📲 <span id="cOrderBtn">داوا بکە ب واتساپ</span></button>
-    </div>
-  </div>
-</aside>
-
-<div class="ai-modal" id="aiModal" onclick="if(event.target===this)closeAI()">
-  <div class="ai-box">
-    <div class="ai-head">
-      <h3 id="aiTitle">🤖 AI & Support</h3>
-      <button onclick="closeAI()">✕</button>
-    </div>
-    <div class="ai-msgs" id="aiMsgs"></div>
-    <div class="ai-input-row">
-      <input id="aiInput" dir="auto" placeholder="..." onkeydown="if(event.key==='Enter')sendAI()">
-      <button id="aiSendBtn" onclick="sendAI()">فرێدان</button>
-    </div>
-  </div>
 </div>
-
-<div class="dock-wrap"><nav class="dock" id="dock"></nav></div>
 <div class="toast" id="toast"></div>
-
-<!-- VIRTUAL KURDISH KEYBOARD -->
-<button id="vkToggleBtn" type="button" onclick="toggleVK()">⌨️ کیبۆردی کوردی</button>
-<div id="vkBar" class="vk-hidden">
-  <div class="vk-head">
-    <span class="vk-title">⌨️ کیبۆردا کوردی</span>
-    <div class="vk-modes">
-      <button class="vk-mode active" id="vkModeKu" type="button" onclick="setVKLayout('ku')">کوردی</button>
-      <button class="vk-mode" id="vkModeEn" type="button" onclick="setVKLayout('en')">English</button>
-      <button class="vk-mode" id="vkModeSym" type="button" onclick="setVKLayout('sym')">123#</button>
-      <button class="vk-mode" type="button" onclick="toggleVK()">✕</button>
-    </div>
-  </div>
-  <div class="vk-rows" id="vkRows"></div>
-</div>
 
 <script>
 const $=id=>document.getElementById(id);
-const FALLBACK_LOGO="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#063b34"/><circle cx="150" cy="150" r="130" fill="none" stroke="#d4af37" stroke-width="6"/><text x="150" y="195" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="bold" font-size="54" fill="#fff">Rossel</text><text x="150" y="230" text-anchor="middle" font-family="Arial" font-size="14" fill="#d4af37">1995</text></svg>`);
-
-function toEnNum(v){
-  return String(v||"")
-    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-}
-function normKu(s){
-  return toEnNum(s||"").toLowerCase()
-    .replace(/[كک]/g,"ک")
-    .replace(/[يىی]/g,"ی")
-    .replace(/[ةە]/g,"ە")
-    .replace(/[أإآا]/g,"ا")
-    .replace(/ؤ/g,"و")
-    .replace(/[\u064B-\u0652\u0640]/g,"")
-    .trim();
-}
-
-const DEFAULT_UI={
-  ku:{
-    enter:"چوونە ژوورێ مینیوی ↓",call:"پەیوەندی راستەوخۆ",search:"گەڕان ل بەرهەمان...",all:"هەمی",
-    cart:"سەبەتە",cartTitle:"سەبەتەیا تە",total:"کۆی گشتی",cur:"دینار",order:"داوا بکە ب واتساپ",
-    add:"زێدەکرن",modalAdd:"زێدەکرن بۆ سەبەتەی",added:"هاتە زێدەکرن",noRes:"هیچ بەرهەم نەهاتە دیتن",
-    emptyCart:"سەبەتەیا تە ڤالایە",req:"تکایە ناو، ژمارە و ناڤنیشانێ پڕ بکە",
-    orderMsg:"داواکارییەکا نوێ",items:"بەرهەم",nameL:"ناو",phoneL:"ژمارە",locL:"ناڤنیشان",
-    itemsCount:"بەرهەم",heroKicker:"ROSSEL SWEETS 1995",heroTitle:"مینویا دیجیتال یا لۆکس",
-    heroStatus:"کراوە • خزمەتگوزاری خێرا",heroSub:"تامێن ڕەسەن، حلوایاتێن تازە، کێک، بەقلاوا، شەربەت و چوکلێت — داواکردن ب واتساپ.",
-    estText:"EST. 1995 • DUMIZ",brandSub:"LUXURY PATISSERIE • 1995",
-    aiTitle:"🤖 AI & Support",aiPh:"پرسیار یان گازندەیا خۆ بنڤیسە...",aiSend:"فرێدان"
-  },
-  en:{
-    enter:"Enter Menu ↓",call:"Direct Call",search:"Search...",all:"All",
-    cart:"Cart",cartTitle:"Your Cart",total:"Total",cur:"IQD",order:"Order via WhatsApp",
-    add:"Add",modalAdd:"Add to Cart",added:"Added to cart",noRes:"No items found",
-    emptyCart:"Your cart is empty",req:"Fill name, phone & address",
-    orderMsg:"New Order",items:"Items",nameL:"Name",phoneL:"Phone",locL:"Address",
-    itemsCount:"items",heroKicker:"ROSSEL SWEETS 1995",heroTitle:"Luxury Digital Menu",
-    heroStatus:"Open • Fast Service",heroSub:"Authentic flavors, fresh sweets, cakes, baklava, sharbat & chocolate.",
-    estText:"EST. 1995 • DUMIZ",brandSub:"LUXURY PATISSERIE • 1995",
-    aiTitle:"🤖 AI & Support",aiPh:"Ask or write a complaint...",aiSend:"Send"
-  },
-  ar:{
-    enter:"الدخول إلى القائمة ↓",call:"اتصال مباشر",search:"البحث...",all:"الكل",
-    cart:"السلة",cartTitle:"سلة الطلبات",total:"المجموع",cur:"دينار",order:"اطلب عبر واتساب",
-    add:"أضف",modalAdd:"أضف إلى السلة",added:"أضيف إلى السلة",noRes:"لا توجد منتجات",
-    emptyCart:"سلتك فارغة",req:"يرجى ملء الاسم والهاتف والعنوان",
-    orderMsg:"طلب جديد",items:"المنتجات",nameL:"الاسم",phoneL:"الهاتف",locL:"العنوان",
-    itemsCount:"منتج",heroKicker:"ROSSEL SWEETS 1995",heroTitle:"قائمة رقمية فاخرة",
-    heroStatus:"مفتوح • خدمة سريعة",heroSub:"نكهات أصيلة، حلويات طازجة، كيك، بقلاوة وشربات.",
-    estText:"EST. 1995 • DUMIZ",brandSub:"LUXURY PATISSERIE • 1995",
-    aiTitle:"🤖 AI & Support",aiPh:"اسأل أو اكتب شكوى...",aiSend:"إرسال"
-  }
-};
-
 const DEFAULT_DATA={
   shop:{
     name:"Rossel Sweets Dumiz",tag:"Est. 1995",logo:"logo.jpg",
     phone:"+964 750 000 0000",whatsapp:"9647500000000",bgMusic:"",
     welcome:{
       ku:"تامێن ڕەسەن و حلوایاتێن لۆکس، ب دەستێن شارەزا و ب بەرهەمێن هەرە تازە ژ سالا ١٩٩٥ ڤە.",
-      en:"Authentic flavors & luxury sweets, handcrafted with the finest ingredients since 1995.",
+      en:"Authentic flavors & luxury sweets, handcrafted with the finest fresh ingredients since 1995.",
       ar:"نكهات أصيلة وحلويات فاخرة، محضرة بأجود المكونات الطازجة منذ عام 1995."
     }
   },
-  ui:DEFAULT_UI,
   categories:[
-    {id:"cake",emoji:"🎂",name:{ku:"کێک و چیزکێک",en:"Cakes",ar:"كيك"},sub:{ku:"تازە و نەرم",en:"Fresh",ar:"طازج"}},
-    {id:"baklava",emoji:"🥮",name:{ku:"بەقلاوا و حلوایات",en:"Baklava",ar:"بقلاوة"},sub:{ku:"ب فستق و گوێز",en:"Pistachio",ar:"فستق"}},
-    {id:"sharbat",emoji:"🥤",name:{ku:"شەربەت و ئایسکرێم",en:"Sharbat",ar:"شربات"},sub:{ku:"سارد و تازە",en:"Cold",ar:"بارد"}},
-    {id:"chocolate",emoji:"🍫",name:{ku:"چوکلێت",en:"Chocolate",ar:"شوكولاتة"},sub:{ku:"کاکاوێ بەرز",en:"Rich Cocoa",ar:"كاكاو"}},
-    {id:"coffee",emoji:"☕",name:{ku:"قاوە",en:"Coffee",ar:"قهوة"},sub:{ku:"تازە هێڵکری",en:"Fresh",ar:"طازج"}}
+    {id:"cake",name:{ku:"کێک و چیزکێک",en:"Cakes & Cheesecake",ar:"كيك وتشيز كيك"},emoji:"🎂",sub:{ku:"تازە و نەرم",en:"Fresh & Soft",ar:"طازج وناعم"}},
+    {id:"baklava",name:{ku:"بەقلاوا و حلوایات",en:"Baklava & Oriental",ar:"بقلاوة وحلويات شرقية"},emoji:"🥮",sub:{ku:"ب فستق و گوێز",en:"Pistachio & Walnut",ar:"فستق وجوز"}},
+    {id:"sharbat",name:{ku:"شەربەت و ئایسکرێم",en:"Sharbat & Ice Cream",ar:"شربات وآيس كريم"},emoji:"🥤",sub:{ku:"سارد و تازە",en:"Cold & Fresh",ar:"بارد وطازج"}},
+    {id:"chocolate",name:{ku:"چوکلێت و پرالیند",en:"Chocolate & Praline",ar:"شوكولاتة وبرالين"},emoji:"🍫",sub:{ku:"کاکاوێ بەرز",en:"Rich Cocoa",ar:"كاكاو فاخر"}},
+    {id:"coffee",name:{ku:"قاوە و کاپوچینۆ",en:"Coffee & Cappuccino",ar:"قهوة وكابتشينو"},emoji:"☕",sub:{ku:"تازە هێڵکری",en:"Freshly Brewed",ar:"محضرة طازجة"}}
   ],
   products:[
-    {id:1,cat:"cake",price:12000,badge:"Best Seller",music:"",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80",emoji:"🍰",name:{ku:"کێکا چوکلێتا لۆکس",en:"Chocolate Cake",ar:"كيك الشوكولاتة"},desc:{ku:"کێکا نەرم ب چوکلێتا بلجیکی",en:"Soft Belgian chocolate cake",ar:"كيك ناعم بالشوكولاتة"}},
-    {id:2,cat:"baklava",price:9000,badge:"Royal",music:"",img:"https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80",emoji:"🥮",name:{ku:"بەقلاوایا فستقێ",en:"Pistachio Baklava",ar:"بقلاوة بالفستق"},desc:{ku:"چینێن تەنک ب فستق",en:"Crispy pistachio baklava",ar:"بقلاوة مقرمشة بالفستق"}},
-    {id:3,cat:"sharbat",price:4500,badge:"Fresh",music:"",img:"https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",emoji:"🍹",name:{ku:"شەربەتا لیمۆ",en:"Lemon Sharbat",ar:"شربات الليمون"},desc:{ku:"شەربەتا سارد ب نەعناعێ",en:"Cold lemon mint drink",ar:"شربات ليمون بالنعناع"}},
-    {id:4,cat:"chocolate",price:6000,badge:"Handmade",music:"",img:"https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80",emoji:"🍫",name:{ku:"چوکلێتا تارێ",en:"Dark Chocolate",ar:"شوكولاتة داكنة"},desc:{ku:"٧٠٪ کاکاو ب فستق",en:"70% cocoa with pistachio",ar:"70% كاكاو بالفستق"}},
-    {id:5,cat:"coffee",price:4000,badge:"",music:"",img:"https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",emoji:"☕",name:{ku:"قاوەیا سارد",en:"Iced Coffee",ar:"قهوة مثلجة"},desc:{ku:"قاوەیا تازە ب بەستە",en:"Fresh iced coffee",ar:"قهوة باردة طازجة"}}
+    {id:1,cat:"cake",price:12000,badge:"Best Seller",music:"",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80",emoji:"🍰",name:{ku:"کێکا چوکلێتا لۆکس",en:"Luxury Chocolate Cake",ar:"كيك الشوكولاتة الفاخر"},desc:{ku:"کێکا نەرم ب چوکلێتا بلجیکی و کرێما ماسکارپۆنێ",en:"Soft cake layered with Belgian chocolate & mascarpone cream",ar:"كيك ناعم بطبقات الشوكولاتة البلجيكية وكريمة الماسكاربوني"}},
+    {id:2,cat:"cake",price:10500,badge:"Popular",music:"",img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80",emoji:"🍓",name:{ku:"چیزکێکا فریشتەیێ",en:"Strawberry Cheesecake",ar:"تشيز كيك الفراولة"},desc:{ku:"چیزکێکا کرێمی ب سۆسا فریشتەیێ تازە",en:"Creamy cheesecake topped with fresh strawberry glaze",ar:"تشيز كيك كريمي مع صوص الفراولة الطازجة"}},
+    {id:3,cat:"baklava",price:9000,badge:"Royal",music:"",img:"https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80",emoji:"🥮",name:{ku:"بەقلاوایا فستقێ",en:"Royal Pistachio Baklava",ar:"بقلاوة الفستق الملكية"},desc:{ku:"چینێن تەنک ب فستقێ حەلەبی و بەهەڤا ڕەسەن",en:"Crispy thin layers with Aleppo pistachio & pure syrup",ar:"طبقات مقرمشة بالفستق الحلبي والقطر الأصلي"}},
+    {id:4,cat:"baklava",price:8500,badge:"",music:"",img:"https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80",emoji:"🍯",name:{ku:"کونافە ب چوکلێت",en:"Chocolate Kunafa",ar:"كنافة بالشوكولاتة"},desc:{ku:"کونافەیا گەرم ب پەنیرێ و چوکلێتا ذائب",en:"Warm crispy kunafa with cheese & melted chocolate",ar:"كنافة ساخنة بالجبن والشوكولاتة الذائبة"}},
+    {id:5,cat:"sharbat",price:4500,badge:"Fresh",music:"",img:"https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",emoji:"🍹",name:{ku:"شەربەتا لیمۆ و نەعنان",en:"Lemon Mint Sharbat",ar:"شربات الليمون بالنعناع"},desc:{ku:"شەربەتا سارد یا تازە ب لیمۆ و نەعنان",en:"Fresh cold lemon juice with crushed mint",ar:"شربات ليمون بارد طازج مع النعناع"}},
+    {id:6,cat:"sharbat",price:5000,badge:"",music:"",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80",emoji:"🍨",name:{ku:"ئایسکرێما بێلاڤی",en:"Belgian Ice Cream",ar:"آيس كريم بلجيكي"},desc:{ku:"ئایسکرێما کرێمی ب سۆسا چوکلێت و فستق",en:"Creamy gelato with chocolate & pistachio sauce",ar:"آيس كريم كريمي مع صوص الشوكولاتة والفستق"}},
+    {id:7,cat:"chocolate",price:6000,badge:"Handmade",music:"",img:"https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80",emoji:"🍫",name:{ku:"چوکلێتا تارێ یا لۆکس",en:"Luxury Dark Chocolate",ar:"شوكولاتة داكنة فاخرة"},desc:{ku:"چوکلێتا ٧٠٪ کاکاو ب بادەم و فستق",en:"70% dark chocolate with roasted almonds & pistachio",ar:"شوكولاتة داكنة 70% مع اللوز والفستق"}},
+    {id:8,cat:"coffee",price:4000,badge:"",music:"",img:"https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80",emoji:"☕",name:{ku:"قاوەیا ئیسپریسۆ یا سارد",en:"Iced Caramel Espresso",ar:"إسبريسو كراميل مثلج"},desc:{ku:"قاوەیا ئیسپریسۆ یا تازە ب بەستە و کارامێل",en:"Fresh espresso over ice with caramel & milk",ar:"إسبريسو طازج مع الثلج والكراميل والحليب"}}
   ],
   socials:[
     {id:"insta",name:"Instagram",icon:"📷",url:"https://instagram.com/rosselsweets"},
@@ -427,445 +241,252 @@ const DEFAULT_DATA={
 };
 
 let data=JSON.parse(JSON.stringify(DEFAULT_DATA));
-let lang="ku",cart=[],wLang="ku",activeCat="all",searchQ="";
-let modalProd=null,modalQtyVal=1,bgAudio=null,itemAudio=null;
 
-function t(o){return !o?"":(typeof o==="string"?o:(o[lang]||o.ku||o.en||o.ar||""));}
-function L(k){
-  return (data.ui&&data.ui[lang]&&data.ui[lang][k]) ||
-         (DEFAULT_UI[lang]&&DEFAULT_UI[lang][k]) ||
-         DEFAULT_UI.ku[k] || k;
+function toEnNum(v){
+  return String(v||"")
+    .replace(/[٠-٩]/g, d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 }
-function fmt(n){return Number(n).toLocaleString("en-US");}
-function toast(m){const el=$("toast");el.textContent=m;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2000);}
-function fixImg(el){if(!el)return;el.onerror=function(){this.onerror=null;this.src=FALLBACK_LOGO;};el.src=data.shop.logo||"logo.jpg";}
-
-function applyShop(){
-  document.title=data.shop.name+" — Menu";
-  fixImg($("wLogo"));fixImg($("hLogo"));fixImg($("heroLogo"));
-  $("wTitle").textContent=data.shop.name;
-  $("hName").textContent=data.shop.name;
-  $("hSub").textContent=L("brandSub");
-  $("wEst").textContent=L("estText");
-  const wp=$("wPhone");
-  wp.textContent=data.shop.phone||"";
-  wp.href="tel:"+(data.shop.phone||"").replace(/\s/g,"");
-  updateWelcomeText();
-}
-function welcomeLang(l){wLang=l;["ku","en","ar"].forEach(k=>$("wl-"+k).classList.toggle("active",k===l));updateWelcomeText();}
-function updateWelcomeText(){
-  const w=data.shop.welcome||DEFAULT_DATA.shop.welcome;
-  $("wDesc").textContent=w[wLang]||w.ku;
-  const mapE={ku:L("enter"),en:DEFAULT_UI.en.enter,ar:DEFAULT_UI.ar.enter};
-  const mapC={ku:L("call"),en:DEFAULT_UI.en.call,ar:DEFAULT_UI.ar.call};
-  $("wEnter").textContent=mapE[wLang];
-  $("wCallTxt").textContent=mapC[wLang];
-}
-function enterMenu(){$("welcome").classList.add("hide");}
-
-function setLang(l){
-  lang=l;
-  document.documentElement.lang=l;
-  document.documentElement.dir=l==="en"?"ltr":"rtl";
-  document.querySelectorAll(".lang-box button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
-  applyLangUI();renderAll();
-}
-function applyLangUI(){
-  $("searchInput").placeholder=L("search");
-  $("cTitle").textContent=L("cartTitle");
-  $("cTotalLbl").textContent=L("total");
-  $("cCur").textContent=L("cur");
-  $("cOrderBtn").textContent=L("order");
-  $("uName").placeholder=L("nameL")+" *";
-  $("uPhone").placeholder=L("phoneL")+" *";
-  $("uLoc").placeholder=L("locL")+" *";
-  $("heroKicker").textContent=L("heroKicker");
-  $("heroTitle").textContent=L("heroTitle");
-  $("heroSub").textContent=L("heroSub");
-  $("heroStatus").textContent=L("heroStatus");
-  $("mAddBtn").textContent="🛒 "+L("modalAdd");
-  $("aiTitle").textContent=L("aiTitle");
-  $("aiInput").placeholder=L("aiPh");
-  $("aiSendBtn").textContent=L("aiSend");
-  $("hSub").textContent=L("brandSub");
-  $("wEst").textContent=L("estText");
+function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function safeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function toast(m){
+  const el=$("toast");el.textContent=m;el.classList.add("show");
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2400);
 }
 
-function renderAll(){renderCats();renderMenu();renderDock();updateCartUI();}
-
-function renderCats(){
-  const strip=$("catStrip");strip.innerHTML="";
-  const all=document.createElement("button");
-  all.className="cat-chip"+(activeCat==="all"?" active":"");
-  all.textContent="✨ "+L("all");
-  all.onclick=()=>{activeCat="all";renderCats();renderMenu();};
-  strip.appendChild(all);
-  (data.categories||[]).forEach(c=>{
-    const b=document.createElement("button");
-    b.className="cat-chip"+(activeCat===c.id?" active":"");
-    b.textContent=(c.emoji||"")+" "+t(c.name);
-    b.onclick=()=>{activeCat=c.id;renderCats();renderMenu();};
-    strip.appendChild(b);
-  });
-}
-
-function renderMenu(){
-  const box=$("menu");box.innerHTML="";
-  const cats=activeCat==="all"?(data.categories||[]):(data.categories||[]).filter(c=>c.id===activeCat);
-  cats.forEach(c=>{
-    let prods=(data.products||[]).filter(p=>p.cat===c.id);
-    if(searchQ){
-      const q=normKu(searchQ);
-      prods=prods.filter(p=>normKu(t(p.name)).includes(q)||normKu(t(p.desc)).includes(q));
-    }
-    if(!prods.length&&activeCat==="all"&&!searchQ)return;
-    const sec=document.createElement("section");
-    sec.className="sec";
-    sec.innerHTML=`<div class="sec-head">
-      <div class="sec-title-wrap"><div class="sec-icon">${c.emoji||"🍽️"}</div><div>
-        <h2 class="sec-title">${t(c.name)}</h2><div class="sec-sub">${t(c.sub)||""}</div>
-      </div></div>
-      <span class="sec-badge">${prods.length} ${L("itemsCount")}</span>
-    </div><div class="grid"></div>`;
-    const grid=sec.querySelector(".grid");
-    if(!prods.length){
-      grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;color:var(--mut);padding:16px">${L("noRes")}</div>`;
-    }else{
-      prods.forEach(p=>{
-        const card=document.createElement("article");
-        card.className="card";
-        const media=p.img?`<img src="${p.img}" alt="" onerror="this.parentNode.innerHTML='<span>${p.emoji||"🍬"}</span>'">`:`<span>${p.emoji||"🍬"}</span>`;
-        card.innerHTML=`
-          ${p.badge?`<span class="card-tag">${p.badge}</span>`:""}
-          ${p.music?`<span class="card-music">🎵</span>`:""}
-          <div class="card-media">${media}</div>
-          <div class="card-info">
-            <h3>${t(p.name)}</h3><p>${t(p.desc)||""}</p>
-            <div class="card-bottom">
-              <div class="price">${fmt(p.price)} <small>${L("cur")}</small></div>
-              <button class="add-circle" onclick="event.stopPropagation();addToCart(${p.id},1)">+</button>
-            </div>
-          </div>`;
-        card.onclick=()=>openProd(p.id);
-        grid.appendChild(card);
-      });
-    }
-    box.appendChild(sec);
-  });
-}
-
-function renderDock(){
-  const dock=$("dock");dock.innerHTML="";
-  (data.socials||[]).forEach(s=>{
-    if(s.id==="ai"){
-      const btn=document.createElement("button");
-      btn.className="dock-btn ai";
-      btn.innerHTML=`<span class="di">${s.icon||"🤖"}</span><span>${s.name}</span>`;
-      btn.onclick=openAI;dock.appendChild(btn);return;
-    }
-    const a=document.createElement("a");
-    a.className="dock-btn";
-    a.href=s.url||"#";
-    if((s.url||"").startsWith("http"))a.target="_blank";
-    a.innerHTML=`<span class="di">${s.icon||"🔗"}</span><span>${s.name}</span>`;
-    dock.appendChild(a);
-  });
-  const cbtn=document.createElement("button");
-  cbtn.className="dock-btn cart";
-  cbtn.innerHTML=`<span class="di">🛒</span><span>${L("cart")}</span>`;
-  cbtn.onclick=openCart;dock.appendChild(cbtn);
-}
-
-function openProd(id){
-  modalProd=(data.products||[]).find(p=>p.id===id);if(!modalProd)return;
-  modalQtyVal=1;
-  const cat=(data.categories||[]).find(c=>c.id===modalProd.cat);
-  const cover=$("mCover");
-  cover.innerHTML=modalProd.img?`<img src="${modalProd.img}" alt="" onerror="this.parentNode.innerHTML='<span>${modalProd.emoji||"🍬"}</span>'">`:`<span>${modalProd.emoji||"🍬"}</span>`;
-  $("mCat").textContent=cat?(cat.emoji||"")+" "+t(cat.name):"";
-  $("mName").textContent=t(modalProd.name);
-  $("mDesc").textContent=t(modalProd.desc)||"";
-  $("mPrice").innerHTML=`${fmt(modalProd.price)} <small>${L("cur")}</small>`;
-  $("mQty").textContent="1";
-  $("mAddBtn").textContent="🛒 "+L("modalAdd");
-  const mb=$("mMusicBtn");
-  if(modalProd.music){mb.style.display="flex";stopItemMusic();itemAudio=new Audio(modalProd.music);itemAudio.loop=true;}
-  else mb.style.display="none";
-  $("prodModal").classList.add("show");
-}
-function modalQty(d){modalQtyVal=Math.max(1,modalQtyVal+d);$("mQty").textContent=modalQtyVal;}
-function closeProd(){$("prodModal").classList.remove("show");stopItemMusic();modalProd=null;}
-function addFromModal(){if(!modalProd)return;addToCart(modalProd.id,modalQtyVal);closeProd();}
-function toggleItemMusic(){if(!itemAudio)return;if(itemAudio.paused)itemAudio.play().catch(()=>{});else itemAudio.pause();}
-function stopItemMusic(){if(itemAudio){itemAudio.pause();itemAudio=null;}}
-
-function toggleBgMusic(){
-  if(!data.shop.bgMusic)return toast("🎵 موزیک نەهاتییە دانان");
-  if(!bgAudio){bgAudio=new Audio(data.shop.bgMusic);bgAudio.loop=true;bgAudio.volume=.35;}
-  if(bgAudio.paused){bgAudio.play().catch(()=>{});toast("🎵 موزیک ڤەبوو");}
-  else{bgAudio.pause();toast("🔇 موزیک ڕاوەستا");}
-}
-
-function addToCart(id,qty=1){
-  const f=cart.find(c=>c.id===id);
-  if(f)f.qty+=qty;else cart.push({id,qty});
-  updateCartUI();toast("✅ "+L("added"));
-}
-function updateCartUI(){
-  const count=cart.reduce((s,c)=>s+c.qty,0);
-  const b=$("cartBadge");b.textContent=count;b.style.display=count>0?"flex":"none";
-}
-function openCart(){renderCart();$("cartSheet").classList.add("open");$("overlay").classList.add("show");}
-function closeCart(){$("cartSheet").classList.remove("open");$("overlay").classList.remove("show");}
-function renderCart(){
-  const box=$("cList");
-  if(!cart.length){
-    box.innerHTML=`<div class="cart-empty"><span style="font-size:2.4rem;display:block;margin-bottom:6px">🛒</span><div>${L("emptyCart")}</div></div>`;
-    $("cTotalVal").textContent="0";return;
-  }
-  box.innerHTML="";let total=0;
-  cart.forEach(item=>{
-    const p=(data.products||[]).find(x=>x.id===item.id);if(!p)return;
-    const line=p.price*item.qty;total+=line;
-    const thumb=p.img?`<img src="${p.img}" alt="">`:(p.emoji||"🍬");
-    const div=document.createElement("div");
-    div.className="cart-row";
-    div.innerHTML=`
-      <div class="cart-row-img">${thumb}</div>
-      <div class="cart-row-info">
-        <h4>${t(p.name)}</h4>
-        <div class="cp">${fmt(line)} ${L("cur")}</div>
-        <div class="qty-line">
-          <button onclick="chgQty(${item.id},-1)">−</button><span>${item.qty}</span><button onclick="chgQty(${item.id},1)">+</button>
-          <button class="qty-del" onclick="delItem(${item.id})">🗑️</button>
-        </div>
-      </div>`;
-    box.appendChild(div);
-  });
-  $("cTotalVal").textContent=fmt(total);
-}
-function chgQty(id,d){
-  const f=cart.find(c=>c.id===id);if(!f)return;
-  f.qty+=d;if(f.qty<=0)cart=cart.filter(c=>c.id!==id);
-  updateCartUI();renderCart();
-}
-function delItem(id){cart=cart.filter(c=>c.id!==id);updateCartUI();renderCart();}
-function sendOrder(){
-  const name=$("uName").value.trim(),phone=toEnNum($("uPhone").value.trim()),loc=$("uLoc").value.trim();
-  if(!cart.length)return toast("⚠️ "+L("emptyCart"));
-  if(!name||!phone||!loc)return toast("⚠️ "+L("req"));
-  let msg=`*${L("orderMsg")} — ${data.shop.name}*\n\n📦 *${L("items")}:*\n`;
-  let total=0;
-  cart.forEach(item=>{
-    const p=(data.products||[]).find(x=>x.id===item.id);if(!p)return;
-    const line=p.price*item.qty;total+=line;
-    msg+=`• ${t(p.name)} × ${item.qty} = ${fmt(line)} ${L("cur")}\n`;
-  });
-  msg+=`\n💰 *${L("total")}:* ${fmt(total)} ${L("cur")}\n\n`;
-  msg+=`👤 *${L("nameL")}:* ${name}\n📞 *${L("phoneL")}:* ${phone}\n📍 *${L("locL")}:* ${loc}`;
-  const wp=(data.shop.whatsapp||"").replace(/[^0-9]/g,"");
-  window.open(`https://wa.me/${wp}?text=${encodeURIComponent(msg)}`,"_blank");
-  cart=[];updateCartUI();renderCart();
-  $("uName").value="";$("uPhone").value="";$("uLoc").value="";
-  closeCart();
-}
-
-function openAI(){
-  $("aiModal").classList.add("show");
-  if(!$("aiMsgs").children.length){
-    addAIMsg("bot","سڵاو! پرسیار بکە دەربارەی مینیوی/نرخان، یان بنڤیسە 'گازندە' بۆ ناردنا واتساپێ سوپۆرتێ.");
-  }
-}
-function closeAI(){$("aiModal").classList.remove("show");}
-function addAIMsg(who,text){
-  const box=$("aiMsgs");const d=document.createElement("div");
-  d.className="msg "+who;d.textContent=text;
-  box.appendChild(d);box.scrollTop=box.scrollHeight;
-}
-function sendAI(){
-  const inp=$("aiInput");const txt=inp.value.trim();if(!txt)return;
-  addAIMsg("user",txt);inp.value="";
-  setTimeout(()=>{
-    const low=normKu(txt);
-    if(low.includes("گازند")||low.includes("شکای")||low.includes("complaint")||low.includes("support")||low.includes("سوپۆرت")){
-      addAIMsg("bot","✅ گازندەیا تە هاتە تۆمارکرن! کلیک ل سەر دوگمەیا خوارێ بکە:");
-      const wp=(data.shop.whatsapp||"").replace(/[^0-9]/g,"");
-      const msg=`*گازندە / Support*\n${txt}\n— ${data.shop.name}`;
-      const a=document.createElement("a");
-      a.href=`https://wa.me/${wp}?text=${encodeURIComponent(msg)}`;
-      a.target="_blank";
-      a.textContent="📲 فرێدان بۆ واتساپێ سوپۆرتێ";
-      a.style.cssText="display:block;text-align:center;background:#063b34;color:#f5e199;padding:12px;border-radius:14px;text-decoration:none;font-weight:800;margin-top:6px";
-      $("aiMsgs").appendChild(a);return;
-    }
-    if(low.includes("نرخ")||low.includes("price")||low.includes("سعر")||low.includes("مینو")||low.includes("menu")){
-      const list=(data.products||[]).slice(0,5).map(p=>`• ${t(p.name)}: ${fmt(p.price)} ${L("cur")}`).join("\n");
-      addAIMsg("bot",list);return;
-    }
-    addAIMsg("bot","بۆ گازندەیێ یان سوپۆرتێ بنڤیسە 'گازندە'.");
-  },350);
-}
-
-$("searchInput").addEventListener("input",e=>{searchQ=e.target.value.trim();renderMenu();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeProd();closeCart();closeAI();}});
-document.querySelectorAll(".lang-box button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="en"?"ltr":"rtl";
-
-/* =========================================================
-   VIRTUAL KURDISH KEYBOARD
-   ========================================================= */
-let vkTarget = null;
-let vkLayout = 'ku';
-let vkShift = false;
-
-const VK_LAYOUTS = {
-  ku: [
-    ['ئ','ا','ب','پ','ت','ج','چ','ح','خ','د','ڕ','ر','ز','ژ'],
-    ['س','ش','ع','غ','ف','ڤ','ق','ک','گ','ل','ڵ','م','ن','ه','ە'],
-    ['و','ۆ','ی','ێ','ء','أ','إ','آ','ؤ','ة','ى','ك','ي'],
-    ['{SPACE}','⌫','↵']
-  ],
-  en: [
-    ['q','w','e','r','t','y','u','i','o','p'],
-    ['a','s','d','f','g','h','j','k','l'],
-    ['{SHIFT}','z','x','c','v','b','n','m','.'],
-    ['{SPACE}','⌫','↵']
-  ],
-  sym: [
-    ['1','2','3','4','5','6','7','8','9','0'],
-    ['-','_','/',':',';','(',')','[',']'],
-    ['.',',','?','!','@','#','$','%','&','*'],
-    ['+','=','"',"'",'{SPACE}','⌫','↵']
-  ]
-};
-
-function toggleVK(){
-  const bar = $("vkBar");
-  bar.classList.toggle("vk-hidden");
-  const isOpen = !bar.classList.contains("vk-hidden");
-  document.body.classList.toggle("vk-open", isOpen);
-  if(isOpen) renderVK();
-}
-
-function setVKLayout(mode){
-  vkLayout = mode;
-  $("vkModeKu").classList.toggle("active", mode==='ku');
-  $("vkModeEn").classList.toggle("active", mode==='en');
-  $("vkModeSym").classList.toggle("active", mode==='sym');
-  renderVK();
-}
-
-let vkTouchLock = false;
-function bindVK(btn, fn){
-  btn.addEventListener('touchstart', e => {
-    e.preventDefault();
-    vkTouchLock = true;
-    fn();
-    setTimeout(()=>{ vkTouchLock = false; }, 350);
-  }, {passive:false});
-  btn.addEventListener('mousedown', e => {
-    e.preventDefault();
-    if(vkTouchLock) return;
-    fn();
-  });
-}
-
-function renderVK(){
-  const rowsEl = $("vkRows");
-  rowsEl.innerHTML = "";
-  const rows = VK_LAYOUTS[vkLayout] || VK_LAYOUTS.ku;
-  rows.forEach(row=>{
-    const rowDiv = document.createElement("div");
-    rowDiv.className = "vk-row";
-    if(vkLayout === 'en') rowDiv.style.direction = "ltr";
-    row.forEach(key=>{
-      const btn = document.createElement("button");
-      btn.type = "button";
-      if(key === "{SPACE}"){
-        btn.className = "vk-key space";
-        btn.textContent = "بۆشایی ␣";
-        bindVK(btn, ()=>insertVKText(" "));
-      } else if(key === "⌫"){
-        btn.className = "vk-key back";
-        btn.textContent = "⌫";
-        bindVK(btn, backspaceVK);
-      } else if(key === "↵"){
-        btn.className = "vk-key enter";
-        btn.textContent = "↵";
-        bindVK(btn, ()=>insertVKText("\n"));
-      } else if(key === "{SHIFT}"){
-        btn.className = "vk-key wide";
-        btn.textContent = vkShift ? "⇧ (ON)" : "⇧";
-        bindVK(btn, ()=>{ vkShift = !vkShift; renderVK(); });
-      } else {
-        btn.className = "vk-key";
-        const displayKey = (vkLayout === 'en' && vkShift) ? key.toUpperCase() : key;
-        btn.textContent = displayKey;
-        bindVK(btn, ()=>{
-          insertVKText(displayKey);
-          if(vkLayout === 'en' && vkShift){ vkShift = false; renderVK(); }
-        });
-      }
-      rowDiv.appendChild(btn);
-    });
-    rowsEl.appendChild(rowDiv);
-  });
-}
-
-document.addEventListener("focusin", e => {
-  if(e.target && e.target.matches('input:not([type="file"]):not([type="checkbox"]), textarea')){
-    vkTarget = e.target;
-  }
-});
-
-function insertVKText(txt){
-  if(!vkTarget) return;
-  const el = vkTarget;
-  const start = (typeof el.selectionStart==='number') ? el.selectionStart : el.value.length;
-  const end = (typeof el.selectionEnd==='number') ? el.selectionEnd : el.value.length;
-  const val = el.value || '';
-  el.value = val.slice(0, start) + txt + val.slice(end);
-  const pos = start + txt.length;
-  try{ el.setSelectionRange(pos, pos); }catch(err){}
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-}
-
-function backspaceVK(){
-  if(!vkTarget) return;
-  const el = vkTarget;
-  let start = (typeof el.selectionStart==='number') ? el.selectionStart : el.value.length;
-  let end = (typeof el.selectionEnd==='number') ? el.selectionEnd : el.value.length;
-  if(start !== end){
-    el.value = el.value.slice(0, start) + el.value.slice(end);
-  } else if(start > 0){
-    el.value = el.value.slice(0, start - 1) + el.value.slice(start);
-    start--;
-  }
-  try{ el.setSelectionRange(start, start); }catch(err){}
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-}
-
-renderVK();
-applyShop();applyLangUI();renderAll();
-
-(async function tryLoad(){
+async function loadInitial(){
   try{
     const res=await fetch("data.json?t="+Date.now());
-    if(res.ok){
-      const j=await res.json();
-      if(j&&j.shop&&j.categories&&j.products){
-        data=j;
-        data.shop.welcome=Object.assign({},DEFAULT_DATA.shop.welcome,data.shop.welcome||{});
-        data.ui=data.ui||{};
-        ["ku","en","ar"].forEach(l=>{
-          data.ui[l]=Object.assign({},DEFAULT_UI[l],data.ui[l]||{});
-        });
-        applyShop();applyLangUI();renderAll();
-      }
-    }
+    if(res.ok) data=await res.json();
   }catch(e){}
-})();
+  loadAll();
+}
+
+function checkPin(){
+  if(toEnNum($("pinInput").value.trim())==="1995"){
+    $("pinBox").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+    loadInitial();
+  }else toast("❌ PIN نەدروستە (1995)");
+}
+
+function showTab(name,btn){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  $("tab-"+name).classList.add("active");
+  btn.classList.add("active");
+}
+
+function markChanged(){
+  $("saveStatus").textContent="⚠️ گوهۆڕین هەیە — پاشەکەفت بکە!";
+  $("saveStatus").className="badge-warn";
+  safeSet("rsd_admin_data",JSON.stringify(data));
+}
+
+function loadAll(){
+  const s=data.shop||{};
+  $("sName").value=s.name||"";$("sTag").value=s.tag||"";
+  $("sPhone").value=s.phone||"";$("sWa").value=s.whatsapp||"";
+  $("sLogo").value=s.logo||"";$("sMusic").value=s.bgMusic||"";
+  const w=s.welcome||{};
+  $("wKu").value=w.ku||"";$("wEn").value=w.en||"";$("wAr").value=w.ar||"";
+  $("ghOwner").value=safeGet("gh_owner")||"rosselsweets";
+  $("ghRepo").value=safeGet("gh_repo")||"Rosselsweets1995";
+  $("ghToken").value=safeGet("gh_token")||"";
+  renderCats();renderProds();renderSocials();
+}
+
+function saveShop(){
+  const s=data.shop=data.shop||{};
+  s.name=$("sName").value.trim()||"Rossel Sweets Dumiz";
+  s.tag=$("sTag").value.trim()||"Est. 1995";
+  s.phone=toEnNum($("sPhone").value.trim());
+  s.whatsapp=toEnNum($("sWa").value.trim());
+  s.logo=$("sLogo").value.trim()||"logo.jpg";
+  s.bgMusic=$("sMusic").value.trim();
+  s.welcome={ku:$("wKu").value,en:$("wEn").value,ar:$("wAr").value};
+  markChanged();toast("✅ زانیاری هاتنە پاراستن");
+}
+
+function renderCats(){
+  $("pCat").innerHTML="";$("catTb").innerHTML="";
+  (data.categories||[]).forEach(c=>{
+    const o=document.createElement("option");
+    o.value=c.id;o.textContent=(c.emoji||"")+" "+c.name.ku;
+    $("pCat").appendChild(o);
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td style="font-size:1.4rem">${c.emoji||"🏷️"}</td>
+      <td><b>${c.name.ku}</b><br><small style="color:#687d78">${c.name.en||""} • ${c.name.ar||""}</small></td>
+      <td><button class="btn-red" onclick="delCat('${c.id}')">ژێببە</button></td>`;
+    $("catTb").appendChild(tr);
+  });
+}
+function addCat(){
+  const id=$("cId").value.trim().toLowerCase().replace(/[^a-z0-9_]/g,"_");
+  const ku=$("cKu").value.trim();
+  if(!id||!ku)return toast("⚠️ ID و ناڤێ کوردی پڕ بکە");
+  if((data.categories||[]).find(c=>c.id===id))return toast("⚠️ ئەڤ ID هەیە");
+  data.categories.push({
+    id,emoji:$("cEmoji").value.trim()||"🍽️",
+    name:{ku,en:$("cEn").value.trim()||ku,ar:$("cAr").value.trim()||ku},
+    sub:{ku:$("cSub").value.trim(),en:$("cSub").value.trim(),ar:$("cSub").value.trim()}
+  });
+  $("cId").value=$("cEmoji").value=$("cKu").value=$("cEn").value=$("cAr").value=$("cSub").value="";
+  markChanged();renderCats();toast("✅ کاتیگۆری هاتە زێدەکرن");
+}
+function delCat(id){
+  if(!confirm("کاتیگۆری و بەرهەمێن وێ ژێببە؟"))return;
+  data.categories=data.categories.filter(c=>c.id!==id);
+  data.products=data.products.filter(p=>p.cat!==id);
+  markChanged();renderCats();renderProds();toast("🗑️ هاتە ژێبرن");
+}
+
+function uploadImg(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas");
+      let w=img.width,h=img.height,max=650;
+      if(w>max){h=h*max/w;w=max;}
+      if(h>max){w=w*max/h;h=max;}
+      c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      $("pImg").value=c.toDataURL("image/jpeg",0.78);
+      toast("✅ وێنە ئامادەیە");
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function renderProds(){
+  $("prodTb").innerHTML="";
+  (data.products||[]).forEach(p=>{
+    const cat=(data.categories||[]).find(c=>c.id===p.cat);
+    const thumb=p.img?`<img src="${p.img}" class="thumb">`:`<span class="thumb">${p.emoji||"🍬"}</span>`;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td>${thumb}</td>
+      <td><b>${p.name.ku}</b></td>
+      <td>${cat?cat.name.ku:p.cat}</td>
+      <td>${Number(p.price).toLocaleString()}</td>
+      <td>
+        <button class="btn-sm" onclick="editProd(${p.id})">✏️</button>
+        <button class="btn-red" onclick="delProd(${p.id})">🗑️</button>
+      </td>`;
+    $("prodTb").appendChild(tr);
+  });
+}
+function addProd(){
+  const ku=$("pKu").value.trim(),price=parseFloat(toEnNum($("pPrice").value));
+  if(!ku||!price)return toast("⚠️ ناڤ و نرخ پڕ بکە");
+  data.products.push({
+    id:Date.now(),cat:$("pCat").value,price,
+    badge:$("pBadge").value.trim(),emoji:$("pEmoji").value.trim()||"🍬",
+    music:$("pMusic").value.trim(),img:$("pImg").value.trim(),
+    name:{ku,en:$("pEn").value.trim()||ku,ar:$("pAr").value.trim()||ku},
+    desc:{ku:$("dKu").value,en:$("dEn").value||$("dKu").value,ar:$("dAr").value||$("dKu").value}
+  });
+  $("pKu").value=$("pEn").value=$("pAr").value=$("pPrice").value=$("pBadge").value=$("pEmoji").value=$("pMusic").value=$("pImg").value=$("dKu").value=$("dEn").value=$("dAr").value="";
+  markChanged();renderProds();toast("✅ بەرهەم هاتە زێدەکرن");
+}
+function editProd(id){
+  const p=(data.products||[]).find(x=>x.id===id);if(!p)return;
+  const ku=prompt("ناڤ (کوردی):",p.name.ku);if(ku===null)return;
+  const price=prompt("نرخ:",p.price);if(price===null)return;
+  p.name.ku=ku.trim()||p.name.ku;
+  p.price=parseFloat(toEnNum(price))||p.price;
+  markChanged();renderProds();toast("✅ هاتە دەستکاریکردن");
+}
+function delProd(id){
+  if(!confirm("بەرهەم ژێببە؟"))return;
+  data.products=data.products.filter(p=>p.id!==id);
+  markChanged();renderProds();toast("🗑️ هاتە ژێبرن");
+}
+
+function renderSocials(){
+  $("soTb").innerHTML="";
+  (data.socials||[]).forEach((s,i)=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td style="font-size:1.3rem">${s.icon||"🔗"}</td>
+      <td>${s.name}</td>
+      <td style="font-size:.8rem;word-break:break-all;direction:ltr;text-align:left">${s.url||""}</td>
+      <td><button class="btn-red" onclick="delSocial(${i})">ژێببە</button></td>`;
+    $("soTb").appendChild(tr);
+  });
+}
+function addSocial(){
+  const id=$("soId").value.trim()||("app_"+Date.now());
+  const name=$("soName").value.trim();
+  if(!name)return toast("⚠️ ناڤێ ئەپی بنڤیسە");
+  data.socials.push({id,name,icon:$("soIcon").value.trim()||"🔗",url:$("soUrl").value.trim()||"#"});
+  $("soId").value=$("soName").value=$("soIcon").value=$("soUrl").value="";
+  markChanged();renderSocials();toast("✅ هاتە زێدەکرن");
+}
+function delSocial(i){
+  data.socials.splice(i,1);
+  markChanged();renderSocials();toast("🗑️ هاتە ژێبرن");
+}
+
+function downloadJSON(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="data.json";a.click();
+  toast("💾 data.json دابەزاند");
+}
+function importJSON(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      data=JSON.parse(ev.target.result);
+      markChanged();loadAll();toast("✅ data.json هاتە خواندن");
+    }catch(err){toast("❌ فایل نەدروستە");}
+  };
+  r.readAsText(f);
+}
+function resetData(){
+  if(!confirm("هەمی داتا بگەڕێنە بۆ بنەڕەت؟"))return;
+  data=JSON.parse(JSON.stringify(DEFAULT_DATA));
+  markChanged();loadAll();toast("🔄 هاتە گەڕاندن");
+}
+
+function saveGHSettings(){
+  safeSet("gh_owner",$("ghOwner").value.trim());
+  safeSet("gh_repo",$("ghRepo").value.trim());
+  safeSet("gh_token",$("ghToken").value.trim());
+  toast("✅ زانیاریێن GitHub هاتنە پاراستن");
+}
+async function publishToGitHub(){
+  const owner=$("ghOwner").value.trim(),repo=$("ghRepo").value.trim(),token=$("ghToken").value.trim();
+  if(!owner||!repo||!token)return toast("⚠️ Username، Repo و Token پڕ بکە");
+  saveGHSettings();
+  $("saveStatus").textContent="⏳ د خەریکە بڵاو دبیت...";
+  try{
+    const apiUrl=`https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
+    let sha=null;
+    const getRes=await fetch(apiUrl+"?t="+Date.now(),{headers:{"Authorization":"Bearer "+token}});
+    if(getRes.ok){const j=await getRes.json();sha=j.sha;}
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))));
+    const body={message:"Update menu data.json from Admin",content,branch:"main"};
+    if(sha)body.sha=sha;
+    const putRes=await fetch(apiUrl,{
+      method:"PUT",
+      headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    });
+    if(putRes.ok){
+      $("saveStatus").textContent="✅ هاتە بڵاوکرن! (1-2 خولەک)";
+      $("saveStatus").className="badge-ok";
+      toast("🚀 ب سەرکەفتی بڵاو بوو!");
+    }else{
+      const err=await putRes.text();
+      toast("❌ کێشە: "+err.slice(0,60));
+    }
+  }catch(e){toast("❌ کێشەیا تۆڕێ: "+e.message);}
+}
 </script>
 </body>
 </html>
